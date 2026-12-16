@@ -46,3 +46,6 @@ python3 -m http.server 8765 --bind 127.0.0.1 &
 ## Schriften
 
 Fredoka und Nunito (SIL Open Font License), lokal in `_src/assets/fonts/`.
+## Online
+
+Landingpage und interaktive Materialien: https://albecabrera.github.io/arbeitsblaetter/
