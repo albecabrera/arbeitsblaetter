@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Werkstatt: erkennen oder erzeugen? – Informatik WP8</title>
+<style>
+  :root{
+    --navy:#13304E;--navy-deep:#0D243B;--teal:#23B8B0;--teal-soft:#D9F3F1;
+    --green:#3FBE90;--green-soft:#DDF5EA;--blue:#3F9AE0;--blue-soft:#DEEBFB;
+    --purple:#8B76D6;--purple-soft:#E9E1FB;--yellow:#FFD84D;--line:#D9E8F6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#F2F7FC;color:var(--navy)}
+  body{
+    font-family:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:40px;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+  header{
+    background:linear-gradient(150deg,#173C5E 0%, #13304E 55%, #0E263D 100%);
+    border-bottom-left-radius:30px;border-bottom-right-radius:30px;padding:22px 0 26px;
+    box-shadow:0 8px 24px rgba(13,36,59,.18);
+  }
+  .chip{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:14px;letter-spacing:.06em;
+    padding:5px 16px;border-radius:999px;text-transform:uppercase}
+  header h1{margin:12px 0 4px;font-size:40px;line-height:1.05;color:#fff;font-weight:800;letter-spacing:-.01em}
+  header h1 .hl{color:var(--yellow)}
+  header p{margin:0;font-size:18px;font-weight:700;color:#BFE0F7}
+
+  .stations{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+  @media (max-width:900px){.stations{grid-template-columns:1fr}}
+
+  .station{background:#fff;border:2px solid var(--line);border-radius:26px;padding:18px 20px 20px;
+    box-shadow:0 4px 0 rgba(19,48,78,.05)}
+  .station-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .badge{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+  .badge.green{background:var(--green-soft);border:3px solid var(--green)}
+  .badge.blue{background:var(--blue-soft);border:3px solid var(--blue)}
+  .station-head h2{margin:0;font-size:23px;line-height:1.1;font-weight:800}
+  .station-head .kicker{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6C8AA6;font-weight:800}
+  .lead{margin:0 0 12px;font-size:16px;font-weight:700;color:#2C5A80;line-height:1.35}
+
+  textarea{width:100%;min-height:96px;resize:vertical;border:2px solid var(--line);border-radius:16px;
+    padding:12px 14px;font:inherit;font-size:16px;font-weight:700;color:var(--navy);background:#F8FBFF}
+  textarea:focus{outline:3px solid rgba(63,154,224,.35);border-color:var(--blue)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button{font:inherit;font-weight:800;cursor:pointer;border-radius:999px;border:2px solid transparent;
+    padding:9px 16px;font-size:15px;transition:transform .06s ease, box-shadow .12s ease}
+  button:active{transform:translateY(1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 3px 0 #2E7CB8}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--navy)}
+  .btn-ghost:hover{border-color:var(--blue);color:#1B6FA8}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 3px 0 #2E9C74}
+
+  .meter{margin-top:14px;background:#F4FAFF;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+  .meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .label{font-size:22px;font-weight:800}
+  .label.spam{color:#C0392B}
+  .label.ham{color:#1F8F6A}
+  .pct{font-size:15px;font-weight:800;color:#6C8AA6}
+  .bar{height:16px;border-radius:999px;background:#E4EFFA;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,#8FD9F5,#C0392B);transition:width .35s ease}
+  .matched{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .matched span{font-size:13px;font-weight:800;background:#fff;border:2px solid #FFD3CB;color:#C0392B;
+    border-radius:999px;padding:2px 10px}
+  .matched span.none{border-color:#C6EBDC;color:#1F8F6A}
+  .note{margin:10px 0 0;font-size:14.5px;font-weight:700;color:#6C8AA6;line-height:1.35}
+
+  .sentence{font-size:22px;font-weight:800;line-height:1.35;background:#F4FAFF;border:2px solid var(--line);
+    border-radius:18px;padding:14px 16px;min-height:76px}
+  .sentence .prompt{color:#1B6FA8}
+  .sentence .gen{color:var(--navy)}
+  .sentence .cursor{display:inline-block;width:10px;height:22px;background:var(--teal);vertical-align:-3px;
+    border-radius:3px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  .options{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .opt{background:#fff;border:2px solid var(--blue-soft);color:var(--navy);border-radius:16px;padding:10px 16px;
+    font-size:17px;font-weight:800;box-shadow:0 3px 0 rgba(19,48,78,.06)}
+  .opt b{color:#1B6FA8;font-size:14px;margin-left:6px}
+  .opt:hover{border-color:var(--blue)}
+
+  .result{margin-top:14px;background:var(--green-soft);border:2px solid #BFE9D6;border-radius:18px;
+    padding:12px 16px;font-size:16px;font-weight:800;color:#215C46;line-height:1.35}
+  .result.done{background:var(--purple-soft);border-color:#D6C8F5;color:#4F3F86}
+
+  .fact{margin-top:22px;background:linear-gradient(120deg,#FFF8DC 0%, #FFF3C4 60%, #FFEFA8 100%);
+    border:2px solid #FFE79A;border-radius:26px;padding:16px 24px;text-align:center}
+  .fact h3{margin:0 0 4px;font-size:26px;font-weight:800}
+  .fact p{margin:0;font-size:17px;font-weight:700;color:#3A5A75;line-height:1.4}
+
+  table.compare{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;background:#fff;
+    border:2px solid var(--line);border-radius:24px;overflow:hidden;font-size:16px}
+  table.compare th,table.compare td{padding:12px 16px;text-align:left;vertical-align:top;font-weight:700}
+  table.compare thead th{background:#13304E;color:#fff;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+  table.compare tbody tr:nth-child(even){background:#F7FBFF}
+  table.compare td:first-child{color:#6C8AA6;width:180px}
+
+  .quiz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  @media (max-width:900px){.quiz{grid-template-columns:1fr}}
+  .qcard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;
+    align-items:center;gap:12px;flex-wrap:wrap}
+  .qcard p{margin:0;flex:1;font-size:16.5px;font-weight:800;min-width:200px}
+  .qbtn{width:44px;height:44px;border-radius:14px;border:3px solid var(--navy);background:#fff;color:var(--navy);
+    font-size:18px;font-weight:800;padding:0;box-shadow:none}
+  .qbtn.right{background:var(--green);border-color:var(--green);color:#fff}
+  .qbtn.wrong{background:#E4572E;border-color:#E4572E;color:#fff}
+  .fb{font-size:14.5px;font-weight:800;color:#1F8F6A;flex-basis:100%}
+  .fb.bad{color:#C0392B}
+
+  h2.section-title{margin:26px 0 0;font-size:24px;font-weight:800}
+  #selftest{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="chip">Informatik WP8 · Interaktive Station</span>
+    <h1>KI-Werkstatt: <span class="hl">erkennen</span> oder <span class="hl">erzeugen</span>?</h1>
+    <p>Probiere beide Beispiele aus und finde den Unterschied.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stations">
+
+    <!-- ===== Station A: diskriminativ ===== -->
+    <section class="station" id="station-a">
+      <div class="station-head">
+        <span class="badge green">🔍</span>
+        <h2><span class="kicker">Station A · Diskriminative KI</span>Der Spam-Filter</h2>
+      </div>
+      <p class="lead">Gib eine E-Mail ein. Die KI ordnet sie <strong>einer Klasse</strong> zu: Spam oder kein Spam.</p>
+
+      <textarea id="mailInput" aria-label="E-Mail-Text"></textarea>
+      <div class="row">
+        <button class="btn-ghost" id="sample-1">Beispiel 1 laden</button>
+        <button class="btn-ghost" id="sample-2">Beispiel 2 laden</button>
+        <button class="btn-ghost" id="sample-3">Beispiel 3 laden</button>
+      </div>
+      <div class="row">
+        <button class="btn-primary" id="btn-classify">KI fragen</button>
+      </div>
+
+      <div class="meter" id="meter" hidden>
+        <div class="meter-top">
+          <span class="label" id="resLabel">–</span>
+          <span class="pct" id="resPct">0 %</span>
+        </div>
+        <div class="bar"><i id="resBar"></i></div>
+        <div class="matched" id="resMatched"></div>
+      </div>
+
+      <p class="note">Die KI erzeugt nichts Neues – sie entscheidet nur zwischen zwei Möglichkeiten.
+        (Demo mit einfachen Regeln, kein echtes neuronales Netz.)</p>
+    </section>
+
+    <!-- ===== Station B: generativ ===== -->
+    <section class="station" id="station-b">
+      <div class="station-head">
+        <span class="badge blue">✨</span>
+        <h2><span class="kicker">Station B · Generative KI</span>Der Text-Generator</h2>
+      </div>
+      <p class="lead">Die KI sagt <strong>Wort für Wort</strong> voraus, was am wahrscheinlichsten kommt. Wähle mit!</p>
+
+      <div class="sentence" id="genSentence"></div>
+
+      <div class="options" id="genOptions"></div>
+      <div class="row">
+        <button class="btn-green" id="btn-random">Zufall (nach Wahrscheinlichkeit)</button>
+        <button class="btn-ghost" id="btn-reset">Neu starten</button>
+      </div>
+
+      <div class="result" id="genResult" hidden></div>
+
+      <p class="note">Jeder Klick erzeugt ein neues Ergebnis – nie genau gleich. So entstehen Texte bei generativer KI.</p>
+    </section>
+  </div>
+
+  <div class="fact">
+    <h3>Merke: erkennen oder erzeugen?</h3>
+    <p><strong>Diskriminative KI</strong> beantwortet «Was ist das?» – sie ordnet zu.<br>
+       <strong>Generative KI</strong> beantwortet «Was könnte daraus entstehen?» – sie erzeugt Neues.</p>
+  </div>
+
+  <h2 class="section-title">Der Vergleich auf einen Blick</h2>
+  <table class="compare">
+    <thead>
+      <tr><th></th><th>Diskriminative KI</th><th>Generative KI</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Grundfrage</td><td>Was ist das?</td><td>Was könnte daraus entstehen?</td></tr>
+      <tr><td>Ausgabe</td><td>Ein Label oder eine Wahrscheinlichkeit (z. B. «92 % Spam»)</td><td>Ein neues Werk: Text, Bild, Musik oder Code</td></tr>
+      <tr><td>Beispiele</td><td>Spam-Filter, Gesichtserkennung, Handschrift-Erkennung</td><td>Chatbot, Bildgenerator, Übersetzer, Sprachassistent</td></tr>
+      <tr><td>Ergebnis</td><td>Immer eine von wenigen Klassen</td><td>Jedes Mal etwas anderes</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title">Check dich selbst: D oder G?</h2>
+  <div class="quiz" id="quiz"></div>
+
+  <div id="selftest"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- Station A: Spam-Filter ---------------- */
+  var SPAM_WORDS = [
+    ['gewinn', 3], ['gewonnen', 3], ['gratis', 3], ['kostenlos', 2],
+    ['klick', 2], ['jetzt kaufen', 3], ['sonderangebot', 2],
+    ['prämie', 3], ['dringend', 2], ['rechnung', 1], ['abmelden', 1]
+  ];
+
+  var SAMPLES = {
+    'sample-1': 'Herzlichen Glückwunsch! Sie haben GEWONNEN: Jetzt klicken Sie sofort für Ihr kostenloses Sonderangebot!',
+    'sample-2': 'Hallo Frau Müller, anbei die Einladung zur Elternversammlung am Donnerstag um 18 Uhr in der Aula.',
+    'sample-3': 'Ihre Rechnung für den Schulausflug liegt im Anhang. Viele Grüße, das Sekretariat.'
+  };
+
+  var mailInput = document.getElementById('mailInput');
+  var meter = document.getElementById('meter');
+  var resLabel = document.getElementById('resLabel');
+  var resPct = document.getElementById('resPct');
+  var resBar = document.getElementById('resBar');
+  var resMatched = document.getElementById('resMatched');
+
+  Object.keys(SAMPLES).forEach(function(id){
+    document.getElementById(id).addEventListener('click', function(){
+      mailInput.value = SAMPLES[id];
+      meter.hidden = true;
+    });
+  });
+
+  function classify(text){
+    var lower = String(text || '').toLowerCase();
+    var hits = [];
+    var weight = 0;
+    SPAM_WORDS.forEach(function(pair){
+      if (lower.indexOf(pair[0]) !== -1) { hits.push(pair[0]); weight += pair[1]; }
+    });
+    var pct = Math.min(97, Math.round(weight * 18 + 5));
+    return { pct: pct, spam: pct >= 50, hits: hits };
+  }
+
+  function showResult(text){
+    if (!String(text || '').trim()) {
+      meter.hidden = false;
+      resLabel.textContent = 'Keine Eingabe';
+      resLabel.className = 'label';
+      resPct.textContent = '0 %';
+      resBar.style.width = '0%';
+      resMatched.innerHTML = '<span class="none">Schreibe zuerst eine E-Mail.</span>';
+      return;
+    }
+    var r = classify(text);
+    meter.hidden = false;
+    resLabel.textContent = r.spam ? 'SPAM' : 'KEIN SPAM';
+    resLabel.className = 'label ' + (r.spam ? 'spam' : 'ham');
+    resPct.textContent = r.pct + ' % Spam-Wahrscheinlichkeit';
+    resBar.style.width = r.pct + '%';
+    resMatched.innerHTML = '';
+    if (r.hits.length) {
+      r.hits.forEach(function(h){
+        var s = document.createElement('span');
+        s.textContent = '«' + h + '»';
+        resMatched.appendChild(s);
+      });
+    } else {
+      var n = document.createElement('span');
+      n.className = 'none';
+      n.textContent = 'keine verdächtigen Wörter gefunden';
+      resMatched.appendChild(n);
+    }
+  }
+
+  document.getElementById('btn-classify').addEventListener('click', function(){
+    showResult(mailInput.value);
+  });
+
+  /* ---------------- Station B: Text-Generator ---------------- */
+  var PROMPT = 'Der Hund';
+  var CHAIN = {
+    c0: [['bellt', 55, 'c1'], ['schläft', 30, 'c2'], ['frisst', 15, 'c3']],
+    c1: [['laut', 50, 'c4'], ['den', 30, 'c5'], ['im', 20, 'c6']],
+    c2: [['auf', 60, 'c7'], ['im', 25, 'c6'], ['den', 15, 'c5']],
+    c3: [['gern', 55, 'c8'], ['jeden', 25, 'c9'], ['zu', 20, 'c10']],
+    c4: [['im', 55, 'c6'], ['und', 45, 'c11']],
+    c5: [['Nachbarn', 60, null], ['Briefträger', 40, null]],
+    c6: [['Garten', 65, null], ['Hof', 35, null]],
+    c7: [['der', 55, 'c12'], ['dem', 45, 'c13']],
+    c8: [['Knochen', 60, null], ['Apfel', 40, null]],
+    c9: [['Morgen', 55, null], ['Abend', 45, null]],
+    c10: [['Hause', 100, null]],
+    c11: [['bellt', 60, null], ['winselt', 40, null]],
+    c12: [['Couch', 65, null], ['Bank', 35, null]],
+    c13: [['Teppich', 65, null], ['Boden', 35, null]]
+  };
+  var MAX_STEPS = 5;
+
+  var state = { ctx: 'c0', tokens: [] };
+
+  var genSentence = document.getElementById('genSentence');
+  var genOptions = document.getElementById('genOptions');
+  var genResult = document.getElementById('genResult');
+
+  function sentenceMarkup(){
+    var out = '<span class="prompt">' + PROMPT + '</span>';
+    if (state.tokens.length) out += ' <span class="gen">' + state.tokens.join(' ') + '</span>';
+    out += ' <span class="cursor"></span>';
+    return out;
+  }
+
+  function renderGenerator(){
+    genSentence.innerHTML = sentenceMarkup();
+    genOptions.innerHTML = '';
+    genResult.hidden = true;
+
+    if (state.ctx === null || state.tokens.length >= MAX_STEPS) {
+      var finalSentence = PROMPT + ' ' + state.tokens.join(' ') + '.';
+      genSentence.innerHTML = '<span class="prompt">' + PROMPT + '</span> <span class="gen">' +
+        state.tokens.join(' ') + '.</span>';
+      genResult.hidden = false;
+      genResult.className = 'result done';
+      genResult.textContent = 'Fertig! Dein generierter Satz: «' + finalSentence +
+        '» – Klicke auf «Neu starten» und die KI baut einen anderen Satz.';
+      return;
+    }
+
+    CHAIN[state.ctx].forEach(function(opt){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = opt[0] + '<b>' + opt[1] + ' %</b>';
+      b.setAttribute('data-next', String(opt[2]));
+      b.addEventListener('click', function(){ choose(opt[0], opt[2]); });
+      genOptions.appendChild(b);
+    });
+  }
+
+  function choose(token, nextCtx){
+    state.tokens.push(token);
+    state.ctx = nextCtx;
+    renderGenerator();
+  }
+
+  function weightedChoice(options){
+    var total = options.reduce(function(s, o){ return s + o[1]; }, 0);
+    var rnd = Math.random() * total;
+    var acc = 0;
+    for (var i = 0; i < options.length; i++) {
+      acc += options[i][1];
+      if (rnd <= acc) return options[i];
+    }
+    return options[options.length - 1];
+  }
+
+  document.getElementById('btn-random').addEventListener('click', function(){
+    if (state.ctx === null || state.tokens.length >= MAX_STEPS) return;
+    var pick = weightedChoice(CHAIN[state.ctx]);
+    choose(pick[0], pick[2]);
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    state = { ctx: 'c0', tokens: [] };
+    renderGenerator();
+  });
+
+  /* ---------------- Quiz ---------------- */
+  var QUIZ = [
+    ['Ein Filter erkennt Spam-E-Mails.', 'D'],
+    ['Ein Chatbot schreibt einen Aufsatz über Hunde.', 'G'],
+    ['Eine App erkennt auf dem Foto eine Katze.', 'D'],
+    ['Ein Bildgenerator malt einen Hund mit Hut.', 'G']
+  ];
+  var quizEl = document.getElementById('quiz');
+
+  QUIZ.forEach(function(item, idx){
+    var card = document.createElement('div');
+    card.className = 'qcard';
+    card.innerHTML = '<p>' + item[0] + '</p>' +
+      '<button class="qbtn" data-q="' + idx + '" data-answer="D">D</button>' +
+      '<button class="qbtn" data-q="' + idx + '" data-answer="G">G</button>' +
+      '<span class="fb" id="fb-' + idx + '"></span>';
+    quizEl.appendChild(card);
+  });
+
+  quizEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.qbtn');
+    if (!btn) return;
+    var idx = Number(btn.getAttribute('data-q'));
+    var answer = btn.getAttribute('data-answer');
+    var fb = document.getElementById('fb-' + idx);
+    var card = btn.parentNode;
+    card.querySelectorAll('.qbtn').forEach(function(b){ b.classList.remove('right','wrong'); });
+    if (answer === QUIZ[idx][1]) {
+      btn.classList.add('right');
+      fb.className = 'fb';
+      fb.textContent = 'Richtig! ' + (answer === 'D'
+        ? 'Die KI ordnet zu: sie erkennt etwas.'
+        : 'Die KI erzeugt etwas Neues: ein Werk.');
+    } else {
+      btn.classList.add('wrong');
+      fb.className = 'fb bad';
+      fb.textContent = 'Noch nicht. Tipp: Fragen «Was ist das?» und «Was entsteht neu?» unterscheiden.';
+    }
+  });
+
+  /* ---------------- Init ---------------- */
+  mailInput.value = SAMPLES['sample-1'];
+  renderGenerator();
+
+  /* ---------------- Selbsttest (nur zur Prüfung, nicht sichtbar) ---------------- */
+  window.addEventListener('load', function(){
+    var checks = [];
+    function check(name, ok){ checks.push(name + ':' + (ok ? 'ok' : 'FAIL')); }
+
+    try {
+      document.getElementById('sample-1').click();
+      document.getElementById('btn-classify').click();
+      check('A_spam', resLabel.textContent === 'SPAM' && resBar.style.width !== '0%');
+
+      document.getElementById('sample-2').click();
+      document.getElementById('btn-classify').click();
+      check('A_ham', resLabel.textContent === 'KEIN SPAM');
+
+      document.getElementById('sample-3').click();
+      document.getElementById('btn-classify').click();
+      check('A_ham2', resLabel.textContent === 'KEIN SPAM');
+
+      mailInput.value = '';
+      document.getElementById('btn-classify').click();
+      check('A_empty', resLabel.textContent === 'Keine Eingabe');
+
+      document.getElementById('btn-reset').click();
+      var first = genOptions.querySelectorAll('.opt').length;
+      check('B_options', first === 3);
+      var clicks = 0;
+      while (genOptions.querySelector('.opt') && clicks < 8) {
+        genOptions.querySelector('.opt').click();
+        clicks++;
+      }
+      check('B_finished', genResult.hidden === false && /Fertig! Dein generierter Satz: «Der Hund .*\.»/.test(genResult.textContent));
+
+      document.getElementById('btn-reset').click();
+      var optsBefore = genOptions.querySelectorAll('.opt').length;
+      document.getElementById('btn-random').click();
+      check('B_random', optsBefore === 3 && state.tokens.length === 1);
+
+      var rightAnswers = ['D','G','D','G'];
+      var allRight = true;
+      rightAnswers.forEach(function(a, i){
+        var btn = quizEl.querySelector('.qbtn[data-q="' + i + '"][data-answer="' + a + '"]');
+        btn.click();
+        if (document.getElementById('fb-' + i).textContent.indexOf('Richtig') !== 0) allRight = false;
+      });
+      check('Quiz_right', allRight);
+
+      var wrongBtn = quizEl.querySelector('.qbtn[data-q="0"][data-answer="G"]');
+      wrongBtn.click();
+      check('Quiz_wrong', document.getElementById('fb-0').textContent.indexOf('Noch nicht') === 0);
+
+      document.getElementById('btn-reset').click();
+    } catch (e) {
+      checks.push('EXCEPTION:' + e.message);
+    }
+
+    var pass = checks.every(function(c){ return c.indexOf(':ok') !== -1; });
+    document.getElementById('selftest').textContent = 'SELFTEST ' + JSON.stringify({ pass: pass, checks: checks });
+  });
+})();
+</script>
+</body>
+</html>

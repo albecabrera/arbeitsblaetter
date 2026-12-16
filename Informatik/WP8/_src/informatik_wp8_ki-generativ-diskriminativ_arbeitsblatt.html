@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Arbeitsblatt Generative und diskriminative KI – Informatik WP8</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --navy:#13304E;--navy-deep:#0D243B;--teal:#23B8B0;--teal-soft:#D9F3F1;
+    --green:#5FCBA0;--green-soft:#DDF5EA;--blue:#55ADEA;--blue-soft:#DEEBFB;--blue-line:#C3DDF6;
+    --purple:#9B87E0;--purple-soft:#E9E1FB;--yellow:#FFD84D;--card-line:#D9E8F6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+  .page{
+    width:1240px;height:1754px;overflow:hidden;display:flex;flex-direction:column;gap:19px;
+    background:
+      radial-gradient(900px 420px at 8% -6%, #EAF4FF 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(760px 380px at 100% 104%, #E6FAF6 0%, rgba(255,255,255,0) 70%), #fff;
+  }
+  .hero{
+    position:relative;background:linear-gradient(150deg,#173C5E 0%, #13304E 55%, #0E263D 100%);
+    padding:20px 34px 18px;min-height:186px;display:flex;align-items:flex-start;justify-content:space-between;
+    border-bottom-left-radius:34px;border-bottom-right-radius:34px;overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-60px;top:-90px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, rgba(35,184,176,.34) 0%, rgba(35,184,176,0) 68%);
+  }
+  .hero-left{position:relative;z-index:2}
+  .chip{
+    display:inline-block;background:var(--teal);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:18px;letter-spacing:.06em;padding:6px 18px;border-radius:999px;text-transform:uppercase;
+    box-shadow:0 4px 0 rgba(0,0,0,.16);
+  }
+  h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:54px;line-height:1.04;color:#fff;margin:10px 0 2px;letter-spacing:-.01em}
+  h1 .accent{color:var(--yellow)}
+  .sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:#BFE0F7;margin:0}
+  .hero-art{position:relative;z-index:2;width:286px;height:158px;margin:-4px 20px -6px 0}
+  .hero-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28))}
+
+  .meta{display:flex;gap:44px;padding:2px 34px 0}
+  .field{display:flex;align-items:flex-end;gap:12px;flex:1}
+  .field span{font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;color:var(--navy);white-space:nowrap}
+  .field i{display:block;flex:1;height:3px;background:var(--navy);border-radius:3px;margin-bottom:8px}
+
+  .goal{
+    margin:0 34px;background:var(--blue-soft);border:2px solid var(--blue-line);border-radius:26px;
+    padding:12px 22px 12px 16px;display:flex;align-items:center;gap:16px;
+  }
+  .goal-ic{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;border:3px solid var(--blue);display:grid;place-items:center;padding:8px}
+  .goal-ic svg{width:100%;height:100%}
+  .goal p{margin:0;font-weight:800;font-size:21px;line-height:1.28;color:var(--navy)}
+  .goal p b{font-family:'Fredoka',sans-serif;font-weight:600;color:#1B6FA8}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 34px;align-items:stretch}
+  .panel{display:flex;flex-direction:column;gap:10px}
+  .panel-head{display:flex;align-items:center;gap:12px}
+  .p-ic{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;padding:9px;background:#fff;border:3px solid rgba(255,255,255,.85)}
+  .p-ic svg{width:100%;height:100%}
+  .p-num{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px}
+  .panel-head h2{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:27px;line-height:1.05;color:var(--navy)}
+  .panel-body{display:flex;flex-direction:column;gap:9px;flex:1}
+  .green .p-ic{background:var(--green-soft)}.green .p-num{background:var(--green)}
+  .blue .p-ic{background:var(--blue-soft)}.blue .p-num{background:var(--blue)}
+  .purple .p-ic{background:var(--purple-soft)}.purple .p-num{background:var(--purple)}
+
+  .card{
+    background:#fff;border:2px solid var(--card-line);border-radius:22px;padding:13px 16px;
+    display:flex;align-items:flex-start;gap:13px;box-shadow:0 3px 0 rgba(19,48,78,.04);
+  }
+  .qbadge{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:#fff;line-height:1;padding-bottom:4px}
+  .green .qbadge{background:var(--green)}.blue .qbadge{background:var(--blue)}.purple .qbadge{background:var(--purple)}
+  .ptxt{flex:1;display:flex;flex-direction:column;gap:3px}
+  .phrase{font-weight:800;font-size:19.5px;line-height:1.28;color:var(--navy)}
+  .gloss{font-weight:700;font-size:14.5px;line-height:1.2;color:#6C8AA6}
+  .check-box{flex:0 0 40px;width:40px;height:40px;border-radius:12px;border:4px solid var(--navy);background:#fff}
+
+  .fact{margin:0 34px;background:linear-gradient(120deg,#FFF8DC 0%, #FFF3C4 60%, #FFEFA8 100%);
+    border:2px solid #FFE79A;border-radius:28px;padding:14px 25px;display:flex;align-items:center;gap:20px}
+  .fact-art{flex:0 0 152px;width:152px;height:112px}
+  .fact-art svg{width:100%;height:100%;display:block}
+  .fact-txt{flex:1;text-align:center}
+  .fact h3{margin:0 0 4px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:32px;color:var(--navy);line-height:1.05}
+  .fact p{margin:0;font-weight:800;font-size:18.5px;line-height:1.34;color:#3A5A75}
+  .fact p b{color:#8A6A0F}
+
+  .section{display:flex;flex-direction:column;gap:10px;padding:0 34px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .profi{display:flex;align-items:center;gap:14px;background:var(--purple-soft);border:2px solid #D6C8F5;border-radius:24px;padding:12px 20px}
+  .profi .star{flex:0 0 58px;width:58px;height:58px}
+  .profi .star svg{width:100%;height:100%}
+  .profi p{margin:0;font-weight:800;font-size:18.5px;line-height:1.45;color:#4F3F86}
+  .profi .tag{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:#8B76D6;border-radius:999px;padding:3px 12px;margin-right:8px}
+
+  .final{margin:0 34px 26px;background:linear-gradient(120deg,#DCF5F3 0%, #D2F2EF 100%);
+    border:2px solid #AEE6E1;border-radius:28px;padding:16px 24px;
+    display:grid;grid-template-columns:150px 1fr 300px;gap:22px;align-items:center;flex:1;min-height:250px}
+  .final-art{width:150px}
+  .final-art svg{width:100%;height:auto;display:block}
+  .final-body{display:flex;flex-direction:column;gap:9px}
+  .final-head{display:flex;align-items:center;gap:12px}
+  .final-head h3{margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:28px;color:var(--navy)}
+  .final-head .num{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px}
+  .final-body .hint{margin:0;font-weight:800;font-size:18px;line-height:1.3;color:#2C6C68}
+  .wline{display:flex;align-items:flex-end;gap:10px}
+  .wline .n{flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#fff;border:2px solid var(--teal);
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:#1E8C86}
+  .wline .l{flex:1;border-bottom:3px dotted #7FCFC9;height:25px}
+  .wortspeicher{background:#fff;border:2px solid #AEE6E1;border-radius:20px;padding:13px 16px;display:flex;flex-direction:column;gap:9px}
+  .wortspeicher h4{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;letter-spacing:.07em;
+    text-transform:uppercase;color:#1E8C86}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;color:#22564F;background:#E8F8F6;
+    border:2px solid #B7E7E2;border-radius:999px;padding:4px 12px}
+  #audit{display:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="art-hero-ki" viewBox="0 0 220 150">
+    <rect x="4" y="46" width="52" height="44" rx="11" fill="#FFFFFF" stroke="#0D243B" stroke-width="5"/>
+    <circle cx="26" cy="64" r="10" fill="none" stroke="#55ADEA" stroke-width="4"/>
+    <path d="M33 71l8 8" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <rect x="162" y="46" width="52" height="44" rx="11" fill="#FFFFFF" stroke="#0D243B" stroke-width="5"/>
+    <path d="M188 54l5 11 11 5-11 5-5 11-5-11-11-5 11-5 5-11z" fill="#FFD84D" stroke="#0D243B" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M110 36V20" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="110" cy="13" r="7.5" fill="#FFD84D" stroke="#0D243B" stroke-width="5"/>
+    <rect x="68" y="54" width="9" height="20" rx="4.5" fill="#23B8B0" stroke="#0D243B" stroke-width="4"/>
+    <rect x="143" y="54" width="9" height="20" rx="4.5" fill="#23B8B0" stroke="#0D243B" stroke-width="4"/>
+    <rect x="72" y="36" width="76" height="60" rx="21" fill="#FFFFFF" stroke="#0D243B" stroke-width="5"/>
+    <circle cx="94" cy="64" r="7.5" fill="#13304E"/>
+    <circle cx="126" cy="64" r="7.5" fill="#13304E"/>
+    <circle cx="96.5" cy="61.5" r="2.6" fill="#FFFFFF"/>
+    <circle cx="128.5" cy="61.5" r="2.6" fill="#FFFFFF"/>
+    <path d="M98 80q12 11 24 0" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <rect x="84" y="98" width="52" height="44" rx="16" fill="#23B8B0" stroke="#0D243B" stroke-width="5"/>
+    <circle cx="110" cy="119" r="9.5" fill="#FFD84D" stroke="#0D243B" stroke-width="4"/>
+    <path d="M84 108q-15 3-19 16" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M136 108q15 3 19 16" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD84D" stroke-width="5.5" stroke-linecap="round">
+      <path d="M62 26l9-9"/><path d="M68 38l11-3"/><path d="M158 26l9-9"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-clip" viewBox="0 0 64 64">
+    <rect x="11" y="12" width="42" height="46" rx="9" fill="#FFFFFF" stroke="#13304E" stroke-width="4"/>
+    <rect x="23" y="5" width="18" height="13" rx="5.5" fill="#FFD84D" stroke="#13304E" stroke-width="4"/>
+    <path d="M19 30l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 46l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 31h9M38 47h9" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="ic-search" viewBox="0 0 64 64">
+    <circle cx="27" cy="26" r="16" fill="#FFFFFF" stroke="#13304E" stroke-width="4.5"/>
+    <path d="M39 38l15 15" stroke="#13304E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M20 27l6 6 10-12" fill="none" stroke="#5FCBA0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-sparkle" viewBox="0 0 64 64">
+    <path d="M32 6l7 16 16 7-16 7-7 16-7-16-16-7 16-7 7-16z" fill="#FFFFFF" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="29" r="4.5" fill="#FFD84D" stroke="#13304E" stroke-width="3"/>
+    <path d="M50 13l6-6" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-rules" viewBox="0 0 200 150">
+    <rect x="42" y="16" width="112" height="118" rx="14" fill="#FFFFFF" stroke="#0D243B" stroke-width="6"/>
+    <path d="M64 48h68M64 72h68M64 96h38" stroke="#C3DDF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="126" cy="112" r="27" fill="#FFD84D" stroke="#0D243B" stroke-width="6"/>
+    <path d="M114 112l9 9 17-19" fill="none" stroke="#0D243B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#FFD84D" stroke-width="6" stroke-linecap="round"><path d="M16 34l9-9"/><path d="M22 50l12-4"/></g>
+  </symbol>
+
+  <symbol id="ic-star" viewBox="0 0 64 64">
+    <path d="M32 7l7.6 15.6 17.2 2.5-12.4 12.1 2.9 17.1L32 46.2 16.7 54.3l2.9-17.1L7.2 25.1l17.2-2.5L32 7z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M26 28l3.5 3.5L37 24" fill="none" stroke="#13304E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="art-write" viewBox="0 0 180 150">
+    <rect x="34" y="12" width="112" height="126" rx="14" fill="#FFFFFF" stroke="#0D243B" stroke-width="6"/>
+    <path d="M56 44h68M56 66h68M56 88h44" stroke="#8FD9F5" stroke-width="6" stroke-linecap="round"/>
+    <path d="M120 110l4-16 30-30 12 12-30 30-16 4z" fill="#FFD84D" stroke="#0D243B" stroke-width="6" stroke-linejoin="round"/>
+    <g stroke="#FFD84D" stroke-width="6" stroke-linecap="round"><path d="M14 32l9-9"/><path d="M150 22l9-9"/></g>
+  </symbol>
+</svg>
+
+<main class="page">
+
+  <header class="hero">
+    <div class="hero-left">
+      <span class="chip">Informatik WP8</span>
+      <h1>KI: erkennen oder <span class="accent">erzeugen</span>?</h1>
+      <p class="sub">Diskriminative und generative KI im Vergleich</p>
+    </div>
+    <div class="hero-art"><svg><use href="#art-hero-ki"/></svg></div>
+  </header>
+
+  <div class="meta">
+    <div class="field"><span>Name:</span><i></i></div>
+    <div class="field"><span>Datum:</span><i></i></div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-ic"><svg><use href="#ic-clip"/></svg></div>
+    <p><b>Ziel:</b> Ich kann erklären, was diskriminative und generative KI unterscheidet, und Beispiele richtig zuordnen.</p>
+  </div>
+
+  <div class="two-col">
+
+    <section class="panel green">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-search"/></svg></span>
+        <span class="p-num">1</span>
+        <h2>Diskriminative KI</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie ordnet eine Eingabe einer Klasse zu.</span>
+            <span class="gloss">z. B. «Spam» oder «kein Spam»</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie erkennt Muster: Katze oder Hund, krank oder gesund.</span>
+            <span class="gloss">sie entscheidet zwischen Möglichkeiten</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Ausgabe: ein Label oder eine Wahrscheinlichkeit.</span>
+            <span class="gloss">z. B. «92 % Spam»</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Beispiele: Spam-Filter, Gesichtserkennung, Handschrift-Erkennung.</span>
+            <span class="gloss">überall dort, wo etwas erkannt wird</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie erfindet nichts Neues – sie entscheidet nur.</span>
+            <span class="gloss">Frage: «Was ist das?»</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel blue">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-sparkle"/></svg></span>
+        <span class="p-num">2</span>
+        <h2>Generative KI</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie erzeugt etwas Neues: Text, Bild, Musik oder Code.</span>
+            <span class="gloss">das Ergebnis gab es vorher noch nicht</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie sagt das Nächste voraus: das nächste Wort, den nächsten Pixel.</span>
+            <span class="gloss">Schritt für Schritt, immer wieder</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Ausgabe: ein neues Werk – nie genau gleich wie vorher.</span>
+            <span class="gloss">zwei Ergebnisse sind verschieden</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Beispiele: Chatbot, Bildgenerator, Übersetzer, Sprachassistent.</span>
+            <span class="gloss">überall dort, wo etwas Neues entsteht</span>
+          </span>
+        </div>
+        <div class="card">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Sie braucht eine Eingabe (Prompt) und viele Trainingsdaten.</span>
+            <span class="gloss">Frage: «Was könnte daraus entstehen?»</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fact">
+    <div class="fact-art"><svg><use href="#art-rules"/></svg></div>
+    <div class="fact-txt">
+      <h3>Merke: erkennen oder erzeugen?</h3>
+      <p><b>Diskriminative KI</b> beantwortet die Frage «Was ist das?».<br>
+         <b>Generative KI</b> beantwortet die Frage «Was könnte daraus entstehen?».</p>
+    </div>
+  </div>
+
+  <section class="panel purple section">
+    <div class="panel-head">
+      <span class="p-ic"><svg><use href="#ic-sparkle"/></svg></span>
+      <span class="p-num">3</span>
+      <h2>Ordne zu: D oder G?</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <span class="check-box"></span>
+        <span class="ptxt">
+          <span class="phrase">Ein Filter erkennt Spam-E-Mails.</span>
+          <span class="gloss">D = diskriminativ · G = generativ</span>
+        </span>
+      </div>
+      <div class="card">
+        <span class="check-box"></span>
+        <span class="ptxt">
+          <span class="phrase">Ein Chatbot schreibt einen Aufsatz über Hunde.</span>
+          <span class="gloss">D = diskriminativ · G = generativ</span>
+        </span>
+      </div>
+      <div class="card">
+        <span class="check-box"></span>
+        <span class="ptxt">
+          <span class="phrase">Eine App erkennt auf dem Foto eine Katze.</span>
+          <span class="gloss">D = diskriminativ · G = generativ</span>
+        </span>
+      </div>
+      <div class="card">
+        <span class="check-box"></span>
+        <span class="ptxt">
+          <span class="phrase">Ein Bildgenerator malt einen Hund mit Hut.</span>
+          <span class="gloss">D = diskriminativ · G = generativ</span>
+        </span>
+      </div>
+    </div>
+    <div class="profi">
+      <span class="star"><svg><use href="#ic-star"/></svg></span>
+      <p><span class="tag">Profi</span>Nenne eine KI, die beides kann, und erkläre in zwei Sätzen, warum.</p>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="final-art"><svg><use href="#art-write"/></svg></div>
+    <div class="final-body">
+      <div class="final-head">
+        <span class="num">4</span>
+        <h3>Deine KI-Idee</h3>
+      </div>
+      <p class="hint">Welche KI würdest du in deiner Schule einsetzen? Erkläre: Erkennt sie etwas – oder erzeugt sie etwas?</p>
+      <div class="wline"><span class="n">1</span><span class="l"></span></div>
+      <div class="wline"><span class="n">2</span><span class="l"></span></div>
+      <div class="wline"><span class="n">3</span><span class="l"></span></div>
+    </div>
+    <div class="wortspeicher">
+      <h4>Wortspeicher</h4>
+      <div class="chips">
+        <span>Muster</span><span>Label</span><span>Prompt</span>
+        <span>Wahrscheinlichkeit</span><span>Trainingsdaten</span><span>erzeugen</span><span>zuordnen</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="audit"></div>
+</main>
+
+<script>
+window.addEventListener('load', function(){
+  document.fonts.ready.then(function(){
+    var page = document.querySelector('.page');
+    var audit = document.getElementById('audit');
+    var issues = [];
+    var pageRect = page.getBoundingClientRect();
+    if (page.scrollHeight > page.clientHeight + 1) issues.push('PAGE_OVERFLOW_Y ' + page.scrollHeight + '/' + page.clientHeight);
+    if (page.scrollWidth > page.clientWidth + 1) issues.push('PAGE_OVERFLOW_X ' + page.scrollWidth + '/' + page.clientWidth);
+    document.querySelectorAll('.page *').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      if (r.left < pageRect.left - 0.5 || r.right > pageRect.right + 0.5 || r.bottom > pageRect.bottom + 0.5) {
+        issues.push('OUT_OF_BOUNDS ' + el.className + ' right=' + Math.round(r.right) + ' bottom=' + Math.round(r.bottom));
+      }
+      var cs = getComputedStyle(el);
+      if (el.tagName !== 'HEADER' && (cs.overflow === 'hidden' || cs.overflow === 'clip') &&
+          (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) {
+        issues.push('CLIPPED_HIDDEN ' + el.className);
+      }
+    });
+    document.querySelectorAll('.phrase,.gloss,.goal p,.fact p,.hint,.profi p,.chips,.panel-head h2,.final-head h3').forEach(function(el){
+      if (el.scrollWidth > el.clientWidth + 1) issues.push('TEXT_OVERFLOW_X ' + el.className + ': ' + el.textContent.trim().slice(0, 36));
+    });
+    document.querySelectorAll('.hero,.goal,.card,.fact,.profi,.final,.panel,.section,.two-col,.grid2,.final-body,.wortspeicher').forEach(function(box){
+      var br = box.getBoundingClientRect();
+      Array.prototype.forEach.call(box.children, function(child){
+        var cr = child.getBoundingClientRect();
+        if (!cr.width && !cr.height) return;
+        if (cr.top < br.top - 0.5 || cr.bottom > br.bottom + 0.5 || cr.left < br.left - 0.5 || cr.right > br.right + 0.5) {
+          issues.push('CHILD_OVERFLOW ' + box.className + ' > ' + child.className +
+            ' dy=' + Math.round(cr.top - br.top) + '/' + Math.round(cr.bottom - br.bottom));
+        }
+      });
+    });
+    var loadedFaces = [];
+    document.fonts.forEach(function(face){
+      if (face.status === 'loaded') loadedFaces.push(face.family.replace(/["']/g, '') + ' ' + face.weight);
+    });
+    if (!loadedFaces.some(function(k){ return k.indexOf('Fredoka') === 0; })) issues.push('FONT_NOT_LOADED Fredoka');
+    if (!loadedFaces.some(function(k){ return k.indexOf('Nunito') === 0; })) issues.push('FONT_NOT_LOADED Nunito');
+    var useCount = 0;
+    document.querySelectorAll('use').forEach(function(u){
+      useCount++;
+      var bb;
+      try { bb = u.getBBox(); } catch(e) { issues.push('ICON_BBOX_ERROR ' + u.getAttribute('href')); return; }
+      if (!bb || bb.width < 4 || bb.height < 4) issues.push('ICON_EMPTY ' + u.getAttribute('href'));
+    });
+    var last = document.querySelector('.final');
+    var r = last.getBoundingClientRect();
+    var blocks = [];
+    [['hero','.hero'],['meta','.meta'],['goal','.goal'],['panel1','.panel.green'],['panel2','.panel.blue'],
+     ['fact','.fact'],['p3head','.panel.purple .panel-head'],['grid2','.grid2'],['profi','.profi'],
+     ['final','.final'],['wortspeicher','.wortspeicher']].forEach(function(b){
+      var el = document.querySelector(b[1]);
+      if (!el) { issues.push('MISSING_BLOCK ' + b[0]); return; }
+      var rr = el.getBoundingClientRect();
+      blocks.push(b[0] + ':' + Math.round(rr.top) + '-' + Math.round(rr.bottom));
+    });
+    audit.textContent = 'AUDIT ' + JSON.stringify({
+      blocks: blocks.join(' '), pageH: page.scrollHeight, viewport: page.clientHeight,
+      lastBottom: Math.round(r.bottom), freeAtBottom: Math.round(1754 - r.bottom),
+      loadedFaces: loadedFaces.length, icons: useCount, issues: issues
+    });
+  });
+});
+</script>
+</body>
+</html>
