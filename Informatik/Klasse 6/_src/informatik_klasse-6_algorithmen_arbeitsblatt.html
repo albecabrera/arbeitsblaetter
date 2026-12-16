@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Arbeitsblatt Algorithmen – Informatik Klasse 6</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --navy:#13304E;
+    --navy-deep:#0D243B;
+    --teal:#23B8B0;
+    --teal-soft:#D9F3F1;
+    --green:#5FCBA0;
+    --green-soft:#DDF5EA;
+    --blue:#55ADEA;
+    --blue-soft:#DEEBFB;
+    --blue-line:#C3DDF6;
+    --purple:#9B87E0;
+    --purple-soft:#E9E1FB;
+    --yellow:#FFD84D;
+    --yellow-soft:#FFF6D2;
+    --card-line:#D9E8F6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--navy);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:1240px;height:1754px;overflow:hidden;
+    display:flex;flex-direction:column;gap:13px;
+    background:
+      radial-gradient(900px 420px at 8% -6%, #EAF4FF 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(760px 380px at 100% 104%, #E6FAF6 0%, rgba(255,255,255,0) 70%),
+      #fff;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(150deg,#173C5E 0%, #13304E 55%, #0E263D 100%);
+    padding:20px 34px 18px;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    border-bottom-left-radius:34px;border-bottom-right-radius:34px;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-60px;top:-90px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, rgba(35,184,176,.34) 0%, rgba(35,184,176,0) 68%);
+  }
+  .hero-left{position:relative;z-index:2}
+  .chip{
+    display:inline-block;background:var(--teal);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;
+    padding:6px 18px;border-radius:999px;text-transform:uppercase;
+    box-shadow:0 4px 0 rgba(0,0,0,.16);
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:56px;line-height:1.04;
+    color:#fff;margin:10px 0 2px;letter-spacing:-.01em;
+  }
+  h1 .accent{color:var(--yellow)}
+  .sub{
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:#BFE0F7;margin:0;
+  }
+  .hero-art{position:relative;z-index:2;width:274px;height:152px;margin:-4px 26px -6px 0}
+  .hero-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28))}
+
+  /* ---------- META ---------- */
+  .meta{display:flex;gap:44px;padding:2px 34px 0}
+  .field{display:flex;align-items:flex-end;gap:12px;flex:1}
+  .field span{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;color:var(--navy);white-space:nowrap;
+  }
+  .field i{display:block;flex:1;height:3px;background:var(--navy);border-radius:3px;margin-bottom:8px}
+
+  /* ---------- GOAL ---------- */
+  .goal{
+    margin:0 34px;background:var(--blue-soft);border:2px solid var(--blue-line);
+    border-radius:26px;padding:12px 22px 12px 16px;display:flex;align-items:center;gap:16px;
+  }
+  .goal-ic{
+    width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;border:3px solid var(--blue);
+    display:grid;place-items:center;padding:8px;
+  }
+  .goal-ic svg{width:100%;height:100%}
+  .goal p{margin:0;font-weight:800;font-size:21px;line-height:1.28;color:var(--navy)}
+  .goal p b{font-family:'Fredoka',sans-serif;font-weight:600;color:#1B6FA8}
+
+  /* ---------- PANELS ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 34px;align-items:stretch}
+  .panel{display:flex;flex-direction:column;gap:10px}
+  .panel-head{display:flex;align-items:center;gap:12px}
+  .p-ic{
+    width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;padding:9px;
+    border:3px solid rgba(255,255,255,.85);
+  }
+  .p-ic svg{width:100%;height:100%}
+  .p-num{
+    width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;
+  }
+  .panel-head h2{
+    margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:27px;line-height:1.05;color:var(--navy);
+  }
+  .panel-body{display:flex;flex-direction:column;gap:9px;flex:1}
+
+  .green .p-ic{background:var(--green-soft)}
+  .green .p-num{background:var(--green)}
+  .blue .p-ic{background:var(--blue-soft)}
+  .blue .p-num{background:var(--blue)}
+  .purple .p-ic{background:var(--purple-soft)}
+  .purple .p-num{background:var(--purple)}
+
+  .card{
+    background:#fff;border:2px solid var(--card-line);border-radius:22px;
+    padding:11px 16px;display:flex;align-items:center;gap:14px;
+    box-shadow:0 3px 0 rgba(19,48,78,.04);
+  }
+  .card.grow{flex:1}
+  .check{
+    flex:0 0 40px;width:40px;height:40px;border-radius:11px;border:4px solid var(--navy);background:#fff;
+  }
+  .num-box{
+    flex:0 0 44px;width:44px;height:44px;border-radius:13px;border:4px solid var(--navy);
+    background:#F4FAFF;display:grid;place-items:center;
+  }
+  .card-txt{flex:1;font-weight:800;font-size:20px;line-height:1.22}
+  .card-ic{flex:0 0 60px;width:60px;height:60px;padding:2px}
+  .card-ic svg{width:100%;height:100%;display:block}
+
+  /* definition card */
+  .def{flex-direction:column;align-items:flex-start;gap:10px;flex:1;justify-content:center}
+  .def p{margin:0;font-weight:800;font-size:20.5px;line-height:1.6}
+  .blank{
+    display:inline-block;min-width:150px;border-bottom:4px dotted var(--green);
+    height:1.2em;vertical-align:-.24em;margin:0 4px;
+  }
+  .wordbank{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  }
+  .wordbank .wb-label{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;color:#2F7D62;
+    background:var(--green-soft);border-radius:999px;padding:5px 14px;
+  }
+  .word{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;letter-spacing:.04em;
+    color:var(--navy);border:2px dashed var(--green);border-radius:999px;padding:5px 15px;background:#fff;
+  }
+  .selfcheck{
+    display:flex;align-items:center;gap:12px;background:var(--green-soft);
+    border:2px solid #BFE9D6;border-radius:22px;padding:10px 16px;
+  }
+  .selfcheck .check{flex:0 0 34px;width:34px;height:34px;border-width:3.5px}
+  .selfcheck p{margin:0;font-weight:800;font-size:17.5px;line-height:1.2;color:#2A6E58}
+
+  /* ---------- YELLOW FACT BOX ---------- */
+  .fact{
+    margin:0 34px;background:linear-gradient(120deg,#FFF8DC 0%, #FFF3C4 60%, #FFEFA8 100%);
+    border:2px solid #FFE79A;border-radius:28px;padding:14px 25px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .fact-art{flex:0 0 152px;width:152px;height:112px}
+  .fact-art svg{width:100%;height:100%;display:block}
+  .fact-txt{flex:1;text-align:center}
+  .fact h3{
+    margin:0 0 4px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:32px;color:var(--navy);line-height:1.05;
+  }
+  .fact p{margin:0;font-weight:800;font-size:18.5px;line-height:1.34;color:#3A5A75}
+
+  /* ---------- PANEL 3 (purple) ---------- */
+  .section{display:flex;flex-direction:column;gap:10px;padding:0 34px}
+  .program{
+    background:#fff;border:2px solid #DFD5F7;border-radius:24px;padding:12px 20px;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;
+  }
+  .prog-title{
+    grid-column:1/-1;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;
+    letter-spacing:.05em;text-transform:uppercase;color:#7C68C4;
+    display:flex;align-items:center;gap:8px;margin-bottom:2px;
+  }
+  .step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18.5px;line-height:1.2}
+  .step .n{
+    flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:var(--purple-soft);
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;color:#6B57B4;
+  }
+  .step.keyword{font-family:'Fredoka',sans-serif;letter-spacing:.05em;font-size:17px;color:#6B57B4}
+  .answer{
+    display:flex;align-items:flex-end;gap:14px;background:#fff;border:2px solid #DFD5F7;
+    border-radius:24px;padding:14px 20px;
+  }
+  .answer .q{font-weight:800;font-size:19px;white-space:nowrap}
+  .answer .line{flex:1;border-bottom:4px dotted #B8A6EC;height:26px}
+  .profi{
+    display:flex;align-items:center;gap:14px;background:var(--purple-soft);
+    border:2px solid #D6C8F5;border-radius:24px;padding:12px 20px;
+  }
+  .profi .star{flex:0 0 62px;width:62px;height:62px}
+  .profi .star svg{width:100%;height:100%}
+  .profi p{margin:0;font-weight:800;font-size:18.5px;line-height:1.45;color:#4F3F86}
+  .profi .tag{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;background:#8B76D6;border-radius:999px;padding:3px 12px;margin-right:8px;
+  }
+
+  /* ---------- FINAL (teal) ---------- */
+  .final{
+    margin:0 34px 26px;background:linear-gradient(120deg,#DCF5F3 0%, #D2F2EF 100%);
+    border:2px solid #AEE6E1;border-radius:28px;padding:14px 24px;
+    display:flex;gap:20px;align-items:center;flex:1;min-height:236px;
+  }
+  .final-art{flex:0 0 148px;width:148px}
+  .final-art svg{width:100%;height:auto;display:block}
+  .final-body{flex:1;display:flex;flex-direction:column;gap:7px}
+  .final-head{display:flex;align-items:center;gap:12px}
+  .final-head h3{
+    margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:27px;color:var(--navy);
+  }
+  .final-head .num{
+    width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;
+  }
+  .final-body .hint{margin:0;font-weight:800;font-size:17.5px;color:#2C6C68}
+  .wline{display:flex;align-items:flex-end;gap:10px;font-weight:800;font-size:17.5px;color:#25605C}
+  .wline .n{
+    flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#fff;border:2px solid var(--teal);
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:#1E8C86;
+  }
+  .wline .l{flex:1;border-bottom:3px dotted #7FCFC9;height:21px}
+  .reflect{
+    display:flex;align-items:flex-end;gap:12px;margin-top:2px;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:18.5px;color:var(--navy);
+  }
+  .reflect .l{flex:1;border-bottom:3px dotted var(--teal);height:23px}
+  #audit{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- hero robot + flow -->
+  <symbol id="art-hero" viewBox="0 0 220 150">
+    <rect x="4" y="28" width="54" height="62" rx="12" fill="#FFFFFF" stroke="#0D243B" stroke-width="5"/>
+    <rect x="14" y="39" width="34" height="11" rx="5.5" fill="#8FD9F5"/>
+    <rect x="14" y="56" width="34" height="11" rx="5.5" fill="#FFD84D"/>
+    <rect x="14" y="73" width="34" height="11" rx="5.5" fill="#7BD8B4"/>
+    <path d="M60 59h20" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M74 51l8 8-8 8" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 36V20" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="112" cy="13" r="7.5" fill="#FFD84D" stroke="#0D243B" stroke-width="5"/>
+    <rect x="70" y="54" width="9" height="20" rx="4.5" fill="#23B8B0" stroke="#0D243B" stroke-width="4"/>
+    <rect x="145" y="54" width="9" height="20" rx="4.5" fill="#23B8B0" stroke="#0D243B" stroke-width="4"/>
+    <rect x="74" y="36" width="76" height="60" rx="21" fill="#FFFFFF" stroke="#0D243B" stroke-width="5"/>
+    <circle cx="96" cy="64" r="7.5" fill="#13304E"/>
+    <circle cx="132" cy="64" r="7.5" fill="#13304E"/>
+    <circle cx="98.5" cy="61.5" r="2.6" fill="#FFFFFF"/>
+    <circle cx="134.5" cy="61.5" r="2.6" fill="#FFFFFF"/>
+    <path d="M100 80q12 11 24 0" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <rect x="86" y="98" width="52" height="44" rx="16" fill="#23B8B0" stroke="#0D243B" stroke-width="5"/>
+    <circle cx="112" cy="119" r="9.5" fill="#FFD84D" stroke="#0D243B" stroke-width="4"/>
+    <path d="M86 108q-15 3-19 16" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M138 108q15 3 19 16" fill="none" stroke="#0D243B" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD84D" stroke-width="5.5" stroke-linecap="round">
+      <path d="M160 34l10-9"/><path d="M167 45l13-3"/><path d="M60 16l5-9"/>
+    </g>
+  </symbol>
+
+  <!-- clipboard -->
+  <symbol id="ic-clip" viewBox="0 0 64 64">
+    <rect x="11" y="12" width="42" height="46" rx="9" fill="#FFFFFF" stroke="#13304E" stroke-width="4"/>
+    <rect x="23" y="5" width="18" height="13" rx="5.5" fill="#FFD84D" stroke="#13304E" stroke-width="4"/>
+    <path d="M19 30l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 46l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 31h9M38 47h9" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- lightbulb -->
+  <symbol id="ic-bulb" viewBox="0 0 64 64">
+    <path d="M32 7a17 17 0 0 0-10.5 30.3c1.6 1.3 2.5 3 2.5 4.9v1.8h16v-1.8c0-1.9.9-3.6 2.5-4.9A17 17 0 0 0 32 7z" fill="#FFFFFF" stroke="#13304E" stroke-width="4"/>
+    <path d="M25 50h14M27.5 57h9" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 27a8 8 0 0 1 12 0" fill="none" stroke="#FFD84D" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M32 27v12" stroke="#FFD84D" stroke-width="4.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- numbered list -->
+  <symbol id="ic-list" viewBox="0 0 64 64">
+    <rect x="7" y="9" width="50" height="46" rx="11" fill="#FFFFFF" stroke="#13304E" stroke-width="4"/>
+    <circle cx="20" cy="22" r="5.5" fill="#FFD84D" stroke="#13304E" stroke-width="3.5"/>
+    <circle cx="20" cy="32" r="5.5" fill="#8FD9F5" stroke="#13304E" stroke-width="3.5"/>
+    <circle cx="20" cy="42" r="5.5" fill="#7BD8B4" stroke="#13304E" stroke-width="3.5"/>
+    <path d="M32 22h15M32 32h15M32 42h15" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- magnifier with error -->
+  <symbol id="ic-search" viewBox="0 0 64 64">
+    <circle cx="28" cy="27" r="16" fill="#FFFFFF" stroke="#13304E" stroke-width="4.5"/>
+    <path d="M40 39l14 14" stroke="#13304E" stroke-width="7" stroke-linecap="round"/>
+    <path d="M28 18v11" stroke="#E4572E" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="28" cy="36" r="3.4" fill="#E4572E"/>
+  </symbol>
+
+  <!-- pencil -->
+  <symbol id="ic-pencil" viewBox="0 0 64 64">
+    <path d="M13 51l3.5-12L41 14.5l8.5 8.5L25 47.5 13 51z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M38 17.5l8.5 8.5" stroke="#13304E" stroke-width="4"/>
+    <path d="M16 44l-3 7 7-3z" fill="#13304E"/>
+    <path d="M46 9l9 9" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- cutting board + bread -->
+  <symbol id="ic-board" viewBox="0 0 64 64">
+    <rect x="5" y="20" width="54" height="32" rx="9" fill="#E7C08C" stroke="#13304E" stroke-width="4"/>
+    <path d="M18 20c0-6 5-10 11-10s11 4 11 10" fill="#F7DFB4" stroke="#13304E" stroke-width="4"/>
+    <path d="M46 30h6" stroke="#B98C51" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- knife -->
+  <symbol id="ic-knife" viewBox="0 0 64 64">
+    <path d="M8 22c12 0 22 6 26 14-11 2-20 0-26-4V22z" fill="#D8E7F5" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="34" y="34" width="10" height="26" rx="5" transform="rotate(38 39 47)" fill="#F2A65A" stroke="#13304E" stroke-width="4"/>
+  </symbol>
+
+  <!-- butter -->
+  <symbol id="ic-butter" viewBox="0 0 64 64">
+    <path d="M10 44l22-10 22 10-22 10-22-10z" fill="#FFFFFF" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M10 44v9l22 10v-9M54 44v9L32 63v-9" fill="#F1F7FE" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M22 42l10-5 10 5-10 5-10-5z" fill="#FFD84D" stroke="#13304E" stroke-width="3.5" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- cheese -->
+  <symbol id="ic-cheese" viewBox="0 0 64 64">
+    <path d="M7 40L43 16l14 9-36 24L7 40z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M7 40v9l14 9 36-24v-9" fill="#F2C230" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="27" cy="37" r="3.4" fill="#F2C230"/>
+    <circle cx="40" cy="30" r="3" fill="#F2C230"/>
+  </symbol>
+
+  <!-- sliced bread -->
+  <symbol id="ic-cut" viewBox="0 0 64 64">
+    <path d="M6 40c0-9 7-16 16-16h4v26H6V40z" fill="#F7DFB4" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M38 24h4c9 0 16 7 16 16v10H38V24z" fill="#F7DFB4" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M32 14v38" stroke="#13304E" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- star -->
+  <symbol id="ic-star" viewBox="0 0 64 64">
+    <path d="M32 7l7.6 15.6 17.2 2.5-12.4 12.1 2.9 17.1L32 46.2 16.7 54.3l2.9-17.1L7.2 25.1l17.2-2.5L32 7z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M26 28l3.5 3.5L37 24" fill="none" stroke="#13304E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- loop flowchart for fact box -->
+  <symbol id="art-loop" viewBox="0 0 200 150">
+    <rect x="52" y="8" width="96" height="34" rx="12" fill="#FFFFFF" stroke="#13304E" stroke-width="5"/>
+    <path d="M72 25h56" stroke="#13304E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="9 9"/>
+    <path d="M100 42v18" stroke="#13304E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 54l8 8 8-8" fill="none" stroke="#13304E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="40" y="66" width="120" height="40" rx="13" fill="#23B8B0" stroke="#13304E" stroke-width="5"/>
+    <path d="M74 86h52" stroke="#0D243B" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M100 106v14" stroke="#13304E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 114l8 8 8-8" fill="none" stroke="#13304E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 86h26a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10v-22a10 10 0 0 1 10-10h6" fill="none" stroke="#E4572E" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+    <circle cx="18" cy="118" r="6" fill="#FFD84D" stroke="#13304E" stroke-width="4"/>
+    <g stroke="#FFD84D" stroke-width="5" stroke-linecap="round">
+      <path d="M150 20l10-8"/><path d="M156 34l13-3"/><path d="M20 30l8-8"/>
+    </g>
+  </symbol>
+
+  <!-- final art: laptop with code flow -->
+  <symbol id="art-final" viewBox="0 0 180 150">
+    <rect x="24" y="16" width="132" height="92" rx="14" fill="#FFFFFF" stroke="#13304E" stroke-width="6"/>
+    <rect x="40" y="32" width="100" height="12" rx="6" fill="#8FD9F5"/>
+    <rect x="40" y="52" width="66" height="12" rx="6" fill="#7BD8B4"/>
+    <rect x="40" y="72" width="86" height="12" rx="6" fill="#FFD84D"/>
+    <path d="M8 108h164l-14 24H22L8 108z" fill="#DCEBFB" stroke="#13304E" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M78 120h24" stroke="#13304E" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD84D" stroke-width="6" stroke-linecap="round">
+      <path d="M158 22l10-10"/><path d="M166 36l13-3"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ PAGE ============ -->
+<main class="page">
+
+  <header class="hero">
+    <div class="hero-left">
+      <span class="chip">Informatik 6</span>
+      <h1>Algorithmen – <span class="accent">Schritt für Schritt</span></h1>
+      <p class="sub">Arbeitsblatt: Abläufe genau beschreiben</p>
+    </div>
+    <div class="hero-art"><svg><use href="#art-hero"/></svg></div>
+  </header>
+
+  <div class="meta">
+    <div class="field"><span>Name:</span><i></i></div>
+    <div class="field"><span>Datum:</span><i></i></div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-ic"><svg><use href="#ic-clip"/></svg></div>
+    <p><b>Ziel:</b> Ich kann erklären, was ein Algorithmus ist, und einen Ablauf in klaren Schritten aufschreiben.</p>
+  </div>
+
+  <div class="two-col">
+
+    <!-- 1 -->
+    <section class="panel green">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-bulb"/></svg></span>
+        <span class="p-num">1</span>
+        <h2>Was ist ein Algorithmus?</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card def">
+          <p>Ein Algorithmus ist eine genaue <span class="blank"></span>, die in einzelnen Schritten abläuft. Jeder Schritt ist eindeutig, und nach dem letzten Schritt ist der Algorithmus zu <span class="blank"></span>.</p>
+          <div class="wordbank">
+            <span class="wb-label">Wortkasten</span>
+            <span class="word">ANLEITUNG</span>
+            <span class="word">ENDE</span>
+            <span class="word">ZUFALL</span>
+            <span class="word">RÄTSEL</span>
+          </div>
+        </div>
+        <div class="selfcheck">
+          <span class="check"></span>
+          <p>Ich kann die Definition jetzt mit meinen eigenen Worten vorlesen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="panel blue">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-list"/></svg></span>
+        <span class="p-num">2</span>
+        <h2>Reihenfolge ordnen</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card">
+          <span class="num-box"></span>
+          <span class="card-txt">Lege eine Scheibe Käse auf das Brot.</span>
+          <span class="card-ic"><svg><use href="#ic-cheese"/></svg></span>
+        </div>
+        <div class="card">
+          <span class="num-box"></span>
+          <span class="card-txt">Nimm ein Messer aus der Schublade.</span>
+          <span class="card-ic"><svg><use href="#ic-knife"/></svg></span>
+        </div>
+        <div class="card">
+          <span class="num-box"></span>
+          <span class="card-txt">Schneide das Brot in der Mitte durch.</span>
+          <span class="card-ic"><svg><use href="#ic-cut"/></svg></span>
+        </div>
+        <div class="card">
+          <span class="num-box"></span>
+          <span class="card-txt">Streiche Butter auf das Brot.</span>
+          <span class="card-ic"><svg><use href="#ic-butter"/></svg></span>
+        </div>
+        <div class="card">
+          <span class="num-box"></span>
+          <span class="card-txt">Lege das Brot auf das Brettchen.</span>
+          <span class="card-ic"><svg><use href="#ic-board"/></svg></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fact">
+    <div class="fact-art"><svg><use href="#art-loop"/></svg></div>
+    <div class="fact-txt">
+      <h3>Genau heißt eindeutig!</h3>
+      <p>Ein Computer macht genau das, was du schreibst – auch wenn es Quatsch ist.<br>
+      Deshalb muss jeder Schritt so eindeutig sein, dass ihn alle gleich verstehen.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <section class="panel purple section">
+    <div class="panel-head">
+      <span class="p-ic"><svg><use href="#ic-search"/></svg></span>
+      <span class="p-num">3</span>
+      <h2>Fehler im Algorithmus finden</h2>
+    </div>
+    <div class="program">
+      <div class="prog-title">Programm für den Roboter „Saft-Einschenker“</div>
+      <div class="step keyword"><span class="n">1</span>START</div>
+      <div class="step"><span class="n">4</span>Öffne die Flasche.</div>
+      <div class="step"><span class="n">2</span>Nimm das Glas aus dem Schrank.</div>
+      <div class="step"><span class="n">5</span>Gieße den Saft in das Glas.</div>
+      <div class="step"><span class="n">3</span>Stelle das Glas auf den Tisch.</div>
+      <div class="step keyword"><span class="n">6</span>ENDE</div>
+    </div>
+    <div class="answer">
+      <span class="q">Welcher Schritt fehlt? Schreibe ihn auf:</span>
+      <span class="line"></span>
+    </div>
+    <div class="profi">
+      <span class="star"><svg><use href="#ic-star"/></svg></span>
+      <p><span class="tag">Profi</span>Schreibe Schritt 5 als Schleife:
+        <strong>WIEDERHOLE</strong> <span class="blank" style="border-bottom-color:#9B87E0;min-width:120px"></span>
+        <strong>BIS</strong> <span class="blank" style="border-bottom-color:#9B87E0;min-width:120px"></span></p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <div class="final">
+    <div class="final-art"><svg><use href="#art-final"/></svg></div>
+    <div class="final-body">
+      <div class="final-head">
+        <span class="num">4</span>
+        <h3>Dein eigener Algorithmus</h3>
+      </div>
+      <p class="hint">Erfinde einen Ablauf für dein Lieblingsfrühstück und schreibe ihn in Schritten auf.</p>
+      <div class="wline"><span class="n">1</span><span class="l"></span></div>
+      <div class="wline"><span class="n">2</span><span class="l"></span></div>
+      <div class="wline"><span class="n">3</span><span class="l"></span></div>
+      <div class="reflect">Das habe ich heute gelernt:<span class="l"></span></div>
+    </div>
+  </div>
+
+  <div id="audit"></div>
+</main>
+
+<script>
+window.addEventListener('load', function(){
+  document.fonts.ready.then(function(){
+    var page = document.querySelector('.page');
+    var audit = document.getElementById('audit');
+    var issues = [];
+    var pageRect = page.getBoundingClientRect();
+    if (page.scrollHeight > page.clientHeight + 1) {
+      issues.push('PAGE_OVERFLOW_Y scrollHeight=' + page.scrollHeight + ' clientHeight=' + page.clientHeight);
+    }
+    if (page.scrollWidth > page.clientWidth + 1) {
+      issues.push('PAGE_OVERFLOW_X scrollWidth=' + page.scrollWidth + ' clientWidth=' + page.clientWidth);
+    }
+    document.querySelectorAll('.page *').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      if (r.left < pageRect.left - 0.5 || r.right > pageRect.right + 0.5 || r.bottom > pageRect.bottom + 0.5) {
+        issues.push('OUT_OF_BOUNDS ' + el.className + ' right=' + Math.round(r.right) + ' bottom=' + Math.round(r.bottom));
+      }
+      var cs = getComputedStyle(el);
+      if (el.tagName !== 'HEADER' && (cs.overflow === 'hidden' || cs.overflow === 'clip') &&
+          (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) {
+        issues.push('CLIPPED_HIDDEN ' + el.className + ' h=' + el.scrollHeight + '/' + el.clientHeight + ' w=' + el.scrollWidth + '/' + el.clientWidth);
+      }
+    });
+    document.querySelectorAll('.card-txt,.step,.answer .q,.fact p,.goal p,.hint,.profi p,.wline,.reflect,.panel-head h2').forEach(function(el){
+      if (el.scrollWidth > el.clientWidth + 1) {
+        issues.push('TEXT_OVERFLOW_X ' + el.className + ': ' + el.textContent.trim().slice(0, 40));
+      }
+    });
+    document.querySelectorAll('.goal,.card,.fact,.program,.answer,.profi,.final,.panel,.section,.two-col').forEach(function(box){
+      var br = box.getBoundingClientRect();
+      Array.prototype.forEach.call(box.children, function(child){
+        var cr = child.getBoundingClientRect();
+        if (!cr.width && !cr.height) return;
+        if (cr.top < br.top - 0.5 || cr.bottom > br.bottom + 0.5 || cr.left < br.left - 0.5 || cr.right > br.right + 0.5) {
+          issues.push('CHILD_OVERFLOW ' + box.className + ' > ' + child.className +
+            ' dy=' + Math.round(cr.top - br.top) + '/' + Math.round(cr.bottom - br.bottom) +
+            ' dx=' + Math.round(cr.left - br.left) + '/' + Math.round(cr.right - br.right));
+        }
+      });
+    });
+    var loadedFaces = [];
+    document.fonts.forEach(function(face){
+      if (face.status === 'loaded') loadedFaces.push(face.family.replace(/["']/g, '') + ' ' + face.weight);
+    });
+    if (!loadedFaces.some(function(k){ return k.indexOf('Fredoka') === 0; })) issues.push('FONT_NOT_LOADED Fredoka');
+    if (!loadedFaces.some(function(k){ return k.indexOf('Nunito') === 0; })) issues.push('FONT_NOT_LOADED Nunito');
+    var fake = document.createElement('span');
+    fake.style.cssText = "position:absolute;visibility:hidden;font-size:100px;white-space:nowrap";
+    fake.textContent = 'Algorithmen Schritt';
+    document.body.appendChild(fake);
+    fake.style.fontFamily = "'Fredoka'";
+    var wFredoka = fake.getBoundingClientRect().width;
+    fake.style.fontFamily = 'Courier, monospace';
+    var wMono = fake.getBoundingClientRect().width;
+    fake.remove();
+    if (Math.abs(wFredoka - wMono) < 1) issues.push('FONT_NOT_APPLIED Fredoka');
+    var last = document.querySelector('.final');
+    var r = last.getBoundingClientRect();
+    var useCount = 0;
+    document.querySelectorAll('use').forEach(function(u){
+      useCount++;
+      var bb;
+      try { bb = u.getBBox(); } catch(e) { issues.push('ICON_BBOX_ERROR ' + (u.getAttribute('href') || 'nohref')); return; }
+      if (!bb || bb.width < 4 || bb.height < 4) {
+        issues.push('ICON_EMPTY ' + (u.getAttribute('href') || 'nohref'));
+      }
+    });
+    var blocks = [];
+    [['hero','.hero'],['meta','.meta'],['goal','.goal'],['panel1','.panel.green'],['panel2','.panel.blue'],
+     ['fact','.fact'],['p3head','.panel.purple .panel-head'],['program','.program'],['answer','.answer'],
+     ['profi','.profi'],['final','.final'],['p4head','.final-head']].forEach(function(b){
+      var el = document.querySelector(b[1]);
+      if (!el) { issues.push('MISSING_BLOCK ' + b[0]); return; }
+      var rr = el.getBoundingClientRect();
+      blocks.push(b[0] + ':' + Math.round(rr.top) + '-' + Math.round(rr.bottom));
+    });
+    for (var i = 1; i < blocks.length; i++) {
+      var prev = blocks[i-1].split(':')[1].split('-'), cur = blocks[i].split(':')[1].split('-');
+      if (Number(cur[0]) < Number(prev[1]) - 1 && !cur[0].indexOf('p3head') && !cur[0].indexOf('p4head')) {
+        // nested blocks (panel head inside panel) are expected to overlap vertically only if separate
+      }
+    }
+    audit.textContent = 'AUDIT ' + JSON.stringify({
+      blocks: blocks.join(' '),
+      pageH: page.scrollHeight,
+      viewport: page.clientHeight,
+      lastBottom: Math.round(r.bottom),
+      freeAtBottom: Math.round(1754 - r.bottom),
+      loadedFaces: loadedFaces.length,
+      icons: useCount,
+      issues: issues
+    });
+  });
+});
+</script>
+</body>
+</html>
