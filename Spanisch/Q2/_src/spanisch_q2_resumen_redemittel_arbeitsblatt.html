@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Arbeitsblatt Resumen – Spanisch Q2</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --navy:#13304E;
+    --navy-deep:#0D243B;
+    --teal:#23B8B0;
+    --teal-soft:#D9F3F1;
+    --green:#5FCBA0;
+    --green-soft:#DDF5EA;
+    --blue:#55ADEA;
+    --blue-soft:#DEEBFB;
+    --blue-line:#C3DDF6;
+    --purple:#9B87E0;
+    --purple-soft:#E9E1FB;
+    --yellow:#FFD84D;
+    --yellow-soft:#FFF6D2;
+    --card-line:#D9E8F6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--navy);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:1240px;height:1754px;overflow:hidden;
+    display:flex;flex-direction:column;gap:22px;
+    background:
+      radial-gradient(900px 420px at 8% -6%, #EAF4FF 0%, rgba(255,255,255,0) 70%),
+      radial-gradient(760px 380px at 100% 104%, #E6FAF6 0%, rgba(255,255,255,0) 70%),
+      #fff;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(150deg,#173C5E 0%, #13304E 55%, #0E263D 100%);
+    padding:20px 34px 18px;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    border-bottom-left-radius:34px;border-bottom-right-radius:34px;
+    overflow:hidden;
+  }
+  .hero:after{
+    content:"";position:absolute;right:-60px;top:-90px;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle, rgba(35,184,176,.34) 0%, rgba(35,184,176,0) 68%);
+  }
+  .hero-left{position:relative;z-index:2}
+  .chip{
+    display:inline-block;background:var(--teal);color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;
+    padding:6px 18px;border-radius:999px;text-transform:uppercase;
+    box-shadow:0 4px 0 rgba(0,0,0,.16);
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:56px;line-height:1.04;
+    color:#fff;margin:10px 0 2px;letter-spacing:-.01em;
+  }
+  h1 .accent{color:var(--yellow)}
+  .sub{
+    font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:#BFE0F7;margin:0;
+  }
+  .hero-art{position:relative;z-index:2;width:286px;height:158px;margin:-4px 20px -6px 0}
+  .hero-art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28))}
+
+  /* ---------- META ---------- */
+  .meta{display:flex;gap:44px;padding:2px 34px 0}
+  .field{display:flex;align-items:flex-end;gap:12px;flex:1}
+  .field span{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;color:var(--navy);white-space:nowrap;
+  }
+  .field i{display:block;flex:1;height:3px;background:var(--navy);border-radius:3px;margin-bottom:8px}
+  .field.narrow{flex:0 0 250px}
+
+  /* ---------- GOAL ---------- */
+  .goal{
+    margin:0 34px;background:var(--blue-soft);border:2px solid var(--blue-line);
+    border-radius:26px;padding:12px 22px 12px 16px;display:flex;align-items:center;gap:16px;
+  }
+  .goal-ic{
+    width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;border:3px solid var(--blue);
+    display:grid;place-items:center;padding:8px;
+  }
+  .goal-ic svg{width:100%;height:100%}
+  .goal p{margin:0;font-weight:800;font-size:21px;line-height:1.28;color:var(--navy)}
+  .goal p b{font-family:'Fredoka',sans-serif;font-weight:600;color:#1B6FA8}
+
+  /* ---------- PANELS ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 34px;align-items:stretch}
+  .panel{display:flex;flex-direction:column;gap:10px}
+  .panel-head{display:flex;align-items:center;gap:12px}
+  .p-ic{
+    width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;padding:9px;background:#fff;
+    border:3px solid rgba(255,255,255,.85);
+  }
+  .p-ic svg{width:100%;height:100%}
+  .p-num{
+    width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+    display:grid;place-items:center;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;
+  }
+  .panel-head h2{
+    margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:27px;line-height:1.05;color:var(--navy);
+  }
+  .panel-body{display:flex;flex-direction:column;gap:9px;flex:1}
+
+  .green .p-ic{background:var(--green-soft)}
+  .green .p-num{background:var(--green)}
+  .blue .p-ic{background:var(--blue-soft)}
+  .blue .p-num{background:var(--blue)}
+  .purple .p-ic{background:var(--purple-soft)}
+  .purple .p-num{background:var(--purple)}
+
+  .card{
+    background:#fff;border:2px solid var(--card-line);border-radius:22px;
+    padding:14px 16px;display:flex;align-items:center;gap:14px;
+    box-shadow:0 3px 0 rgba(19,48,78,.04);
+  }
+  /* phrase row */
+  .prow{align-items:flex-start;gap:13px}
+  .qbadge{
+    flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:22px;color:#fff;line-height:1;
+    padding-bottom:4px;
+  }
+  .green .qbadge{background:var(--green)}
+  .blue .qbadge{background:var(--blue)}
+  .purple .qbadge{background:var(--purple)}
+  .ptxt{flex:1;display:flex;flex-direction:column;gap:3px}
+  .phrase{
+    font-weight:800;font-size:19.5px;line-height:1.28;color:var(--navy);
+  }
+  .phrase .fill{color:#7F97AE;font-weight:800}
+  .gloss{
+    font-family:'Nunito',sans-serif;font-weight:700;font-size:14.5px;line-height:1.2;
+    color:#6C8AA6;
+  }
+
+  /* ---------- YELLOW FACT BOX ---------- */
+  .fact{
+    margin:0 34px;background:linear-gradient(120deg,#FFF8DC 0%, #FFF3C4 60%, #FFEFA8 100%);
+    border:2px solid #FFE79A;border-radius:28px;padding:14px 25px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .fact-art{flex:0 0 152px;width:152px;height:112px}
+  .fact-art svg{width:100%;height:100%;display:block}
+  .fact-txt{flex:1;text-align:center}
+  .fact h3{
+    margin:0 0 4px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:32px;color:var(--navy);line-height:1.05;
+  }
+  .fact p{margin:0;font-weight:800;font-size:18.5px;line-height:1.34;color:#3A5A75}
+  .fact p b{color:#8A6A0F}
+
+  /* ---------- PANEL 3 (purple, 2x2) ---------- */
+  .section{display:flex;flex-direction:column;gap:10px;padding:0 34px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .profi{
+    display:flex;align-items:center;gap:14px;background:var(--purple-soft);
+    border:2px solid #D6C8F5;border-radius:24px;padding:12px 20px;
+  }
+  .profi .star{flex:0 0 58px;width:58px;height:58px}
+  .profi .star svg{width:100%;height:100%}
+  .profi p{margin:0;font-weight:800;font-size:18.5px;line-height:1.45;color:#4F3F86}
+  .profi .tag{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;
+    text-transform:uppercase;color:#fff;background:#8B76D6;border-radius:999px;padding:3px 12px;margin-right:8px;
+  }
+
+  /* ---------- FINAL (teal) ---------- */
+  .final{
+    margin:0 34px 26px;background:linear-gradient(120deg,#DCF5F3 0%, #D2F2EF 100%);
+    border:2px solid #AEE6E1;border-radius:28px;padding:16px 24px;
+    display:grid;grid-template-columns:150px 1fr 336px;gap:22px;align-items:center;
+    flex:1;min-height:250px;
+  }
+  .final-art{width:150px}
+  .final-art svg{width:100%;height:auto;display:block}
+  .final-body{display:flex;flex-direction:column;gap:9px}
+  .final-head{display:flex;align-items:center;gap:12px}
+  .final-head h3{
+    margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:29px;color:var(--navy);
+  }
+  .final-head .num{
+    width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:21px;
+  }
+  .final-body .hint{margin:0;font-weight:800;font-size:18.5px;color:#2C6C68}
+  .checkbox{
+    background:#fff;border:2px solid #AEE6E1;border-radius:20px;padding:13px 16px;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .checkbox h4{
+    margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;letter-spacing:.07em;
+    text-transform:uppercase;color:#1E8C86;
+  }
+  .checks{display:flex;flex-direction:column;gap:8px}
+  .chk{display:flex;align-items:flex-start;gap:9px;font-weight:800;font-size:16.5px;line-height:1.22;color:#22564F}
+  .chk .box{
+    flex:0 0 21px;width:21px;height:21px;border-radius:7px;border:3px solid var(--navy);background:#fff;
+    margin-top:1px;
+  }
+  .wline{display:flex;align-items:flex-end;gap:10px}
+  .wline .n{
+    flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#fff;border:2px solid var(--teal);
+    display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:#1E8C86;
+  }
+  .wline .l{flex:1;border-bottom:3px dotted #7FCFC9;height:25px}
+  #audit{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- hero: book + speech bubble -->
+  <symbol id="art-hero-es" viewBox="0 0 220 150">
+    <path d="M14 46c0-8 6-14 14-14h49v86H28c-8 0-14-6-14-14V46z" fill="#FFFFFF" stroke="#0D243B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M77 32h49c8 0 14 6 14 14v58c0 8-6 14-14 14H77V32z" fill="#FFFFFF" stroke="#0D243B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M77 32v86" stroke="#0D243B" stroke-width="5"/>
+    <path d="M28 58h36M28 74h36M28 90h24" stroke="#8FD9F5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 58h34M92 74h34M92 90h22" stroke="#7BD8B4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M144 6H192A14 14 0 0 1 206 20V38A14 14 0 0 1 192 52H168L152 66V52H144A14 14 0 0 1 130 38V20A14 14 0 0 1 144 6Z" fill="#23B8B0" stroke="#0D243B" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M148 24H188M148 36H176" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD84D" stroke-width="5.5" stroke-linecap="round">
+      <path d="M18 22l8-9"/><path d="M30 28l11-4"/><path d="M204 96l10-9"/>
+    </g>
+  </symbol>
+
+  <!-- clipboard -->
+  <symbol id="ic-clip" viewBox="0 0 64 64">
+    <rect x="11" y="12" width="42" height="46" rx="9" fill="#FFFFFF" stroke="#13304E" stroke-width="4"/>
+    <rect x="23" y="5" width="18" height="13" rx="5.5" fill="#FFD84D" stroke="#13304E" stroke-width="4"/>
+    <path d="M19 30l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 46l5 5 9-11" fill="none" stroke="#23B8B0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 31h9M38 47h9" stroke="#13304E" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- speech bubble -->
+  <symbol id="ic-bubble" viewBox="0 0 64 64">
+    <path d="M12 12h40a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H32l-11 11V48H12a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#FFFFFF" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="21" cy="30" r="3.4" fill="#13304E"/>
+    <circle cx="32" cy="30" r="3.4" fill="#13304E"/>
+    <circle cx="43" cy="30" r="3.4" fill="#13304E"/>
+  </symbol>
+
+  <!-- steps -->
+  <symbol id="ic-steps" viewBox="0 0 64 64">
+    <rect x="7" y="38" width="14" height="20" rx="4.5" fill="#8FD9F5" stroke="#13304E" stroke-width="4"/>
+    <rect x="25" y="27" width="14" height="31" rx="4.5" fill="#FFD84D" stroke="#13304E" stroke-width="4"/>
+    <rect x="43" y="15" width="14" height="43" rx="4.5" fill="#7BD8B4" stroke="#13304E" stroke-width="4"/>
+  </symbol>
+
+  <!-- flag -->
+  <symbol id="ic-flag" viewBox="0 0 64 64">
+    <path d="M17 7v50" stroke="#13304E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M19 11h29l-6.5 10 6.5 10H19z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- star -->
+  <symbol id="ic-star" viewBox="0 0 64 64">
+    <path d="M32 7l7.6 15.6 17.2 2.5-12.4 12.1 2.9 17.1L32 46.2 16.7 54.3l2.9-17.1L7.2 25.1l17.2-2.5L32 7z" fill="#FFD84D" stroke="#13304E" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M26 28l3.5 3.5L37 24" fill="none" stroke="#13304E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- rules art -->
+  <symbol id="art-rules" viewBox="0 0 200 150">
+    <rect x="42" y="16" width="112" height="118" rx="14" fill="#FFFFFF" stroke="#0D243B" stroke-width="6"/>
+    <path d="M64 48h68M64 72h68M64 96h38" stroke="#C3DDF6" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="126" cy="112" r="27" fill="#FFD84D" stroke="#0D243B" stroke-width="6"/>
+    <path d="M114 112l9 9 17-19" fill="none" stroke="#0D243B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#FFD84D" stroke-width="6" stroke-linecap="round">
+      <path d="M16 34l9-9"/><path d="M22 50l12-4"/>
+    </g>
+  </symbol>
+
+  <!-- writing art -->
+  <symbol id="art-write" viewBox="0 0 180 150">
+    <rect x="34" y="12" width="112" height="126" rx="14" fill="#FFFFFF" stroke="#0D243B" stroke-width="6"/>
+    <path d="M56 44h68M56 66h68M56 88h44" stroke="#8FD9F5" stroke-width="6" stroke-linecap="round"/>
+    <path d="M120 110l4-16 30-30 12 12-30 30-16 4z" fill="#FFD84D" stroke="#0D243B" stroke-width="6" stroke-linejoin="round"/>
+    <g stroke="#FFD84D" stroke-width="6" stroke-linecap="round">
+      <path d="M14 32l9-9"/><path d="M150 22l9-9"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ PAGE ============ -->
+<main class="page">
+
+  <header class="hero">
+    <div class="hero-left">
+      <span class="chip">Spanisch · Q2</span>
+      <h1>El <span class="accent">resumen</span> de un texto</h1>
+      <p class="sub">Redemittel: empezar, seguir y terminar · Nivel B1/B2</p>
+    </div>
+    <div class="hero-art"><svg><use href="#art-hero-es"/></svg></div>
+  </header>
+
+  <div class="meta">
+    <div class="field"><span>Nombre:</span><i></i></div>
+    <div class="field"><span>Fecha:</span><i></i></div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-ic"><svg><use href="#ic-clip"/></svg></div>
+    <p><b>Objetivo:</b> puedo resumir un texto con mis propias palabras, en el orden del texto y sin dar mi opinión.</p>
+  </div>
+
+  <div class="two-col">
+
+    <!-- 1 -->
+    <section class="panel green">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-bubble"/></svg></span>
+        <span class="p-num">1</span>
+        <h2>La introducción</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">El texto «…», escrito por … y publicado en … el …, trata de …</span>
+            <span class="gloss">Titel, Autor, Quelle, Datum und Thema in einem Satz</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Se trata de un texto periodístico / informativo / argumentativo.</span>
+            <span class="gloss">Textsorte bestimmen</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">El tema central del texto es …</span>
+            <span class="gloss">das Thema in einem Satz nennen</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">El autor plantea el problema de …</span>
+            <span class="gloss">die Frage oder das Problem des Textes benennen</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">El artículo se puede dividir en tres partes.</span>
+            <span class="gloss">den Aufbau ankündigen</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="panel blue">
+      <div class="panel-head">
+        <span class="p-ic"><svg><use href="#ic-steps"/></svg></span>
+        <span class="p-num">2</span>
+        <h2>El desarrollo</h2>
+      </div>
+      <div class="panel-body">
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">En primer lugar, el autor explica que …</span>
+            <span class="gloss">zuerst / als Erstes</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">A continuación, el texto describe cómo …</span>
+            <span class="gloss">danach / als Nächstes</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Según el autor, …</span>
+            <span class="gloss">laut Autor / dem Autor zufolge</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Además, se menciona que …</span>
+            <span class="gloss">außerdem wird erwähnt, dass …</span>
+          </span>
+        </div>
+        <div class="card prow">
+          <span class="qbadge">»</span>
+          <span class="ptxt">
+            <span class="phrase">Por un lado …, por otro lado …</span>
+            <span class="gloss">einerseits … andererseits …</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fact">
+    <div class="fact-art"><svg><use href="#art-rules"/></svg></div>
+    <div class="fact-txt">
+      <h3>¡Reglas de oro!</h3>
+      <p><b>Tiempo presente:</b> «el texto dice», no «el texto dijo». ·
+         <b>Con tus palabras:</b> no copiar frases.<br>
+         <b>Sin opinión propia:</b> primero el texto, después tú.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <section class="panel purple section">
+    <div class="panel-head">
+      <span class="p-ic"><svg><use href="#ic-flag"/></svg></span>
+      <span class="p-num">3</span>
+      <h2>La conclusión</h2>
+    </div>
+    <div class="grid2">
+      <div class="card prow">
+        <span class="qbadge">»</span>
+        <span class="ptxt">
+          <span class="phrase">Para terminar, el autor afirma que …</span>
+          <span class="gloss">zum Schluss</span>
+        </span>
+      </div>
+      <div class="card prow">
+        <span class="qbadge">»</span>
+        <span class="ptxt">
+          <span class="phrase">El texto concluye con …</span>
+          <span class="gloss">der Text endet mit …</span>
+        </span>
+      </div>
+      <div class="card prow">
+        <span class="qbadge">»</span>
+        <span class="ptxt">
+          <span class="phrase">En resumen, se puede decir que …</span>
+          <span class="gloss">zusammenfassend lässt sich sagen, dass …</span>
+        </span>
+      </div>
+      <div class="card prow">
+        <span class="qbadge">»</span>
+        <span class="ptxt">
+          <span class="phrase">En definitiva, el texto muestra que …</span>
+          <span class="gloss">abschließend zeigt der Text, dass …</span>
+        </span>
+      </div>
+    </div>
+    <div class="profi">
+      <span class="star"><svg><use href="#ic-star"/></svg></span>
+      <p><span class="tag">Profi</span>Verbinde zwei deiner Sätze mit <strong>«sin embargo»</strong> (aber) oder
+        <strong>«por lo tanto»</strong> (deshalb) – so klingt dein resumen wie aus einem Guss.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <div class="final">
+    <div class="final-art"><svg><use href="#art-write"/></svg></div>
+    <div class="final-body">
+      <div class="final-head">
+        <span class="num">4</span>
+        <h3>Ahora tú: escribe tu resumen</h3>
+      </div>
+      <p class="hint">Schreibe mit den Redemitteln von oben die ersten vier Sätze deines resumen.</p>
+      <div class="wline"><span class="n">1</span><span class="l"></span></div>
+      <div class="wline"><span class="n">2</span><span class="l"></span></div>
+      <div class="wline"><span class="n">3</span><span class="l"></span></div>
+      <div class="wline"><span class="n">4</span><span class="l"></span></div>
+    </div>
+    <div class="checkbox">
+      <h4>Checkliste</h4>
+      <div class="checks">
+        <span class="chk"><span class="box"></span>Título, autor, fuente y fecha mencionados</span>
+        <span class="chk"><span class="box"></span>Tiempo presente y sin opinión propia</span>
+        <span class="chk"><span class="box"></span>Conectores variados (en primer lugar, además …)</span>
+        <span class="chk"><span class="box"></span>Orden del texto respetado, con mis palabras</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="audit"></div>
+</main>
+
+<script>
+window.addEventListener('load', function(){
+  document.fonts.ready.then(function(){
+    var page = document.querySelector('.page');
+    var audit = document.getElementById('audit');
+    var issues = [];
+    var pageRect = page.getBoundingClientRect();
+    if (page.scrollHeight > page.clientHeight + 1) issues.push('PAGE_OVERFLOW_Y ' + page.scrollHeight + '/' + page.clientHeight);
+    if (page.scrollWidth > page.clientWidth + 1) issues.push('PAGE_OVERFLOW_X ' + page.scrollWidth + '/' + page.clientWidth);
+    document.querySelectorAll('.page *').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      if (r.left < pageRect.left - 0.5 || r.right > pageRect.right + 0.5 || r.bottom > pageRect.bottom + 0.5) {
+        issues.push('OUT_OF_BOUNDS ' + el.className + ' right=' + Math.round(r.right) + ' bottom=' + Math.round(r.bottom));
+      }
+      var cs = getComputedStyle(el);
+      if (el.tagName !== 'HEADER' && (cs.overflow === 'hidden' || cs.overflow === 'clip') &&
+          (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) {
+        issues.push('CLIPPED_HIDDEN ' + el.className);
+      }
+    });
+    document.querySelectorAll('.phrase,.gloss,.goal p,.fact p,.hint,.profi p,.chk,.panel-head h2,.final-head h3').forEach(function(el){
+      if (el.scrollWidth > el.clientWidth + 1) issues.push('TEXT_OVERFLOW_X ' + el.className + ': ' + el.textContent.trim().slice(0, 36));
+    });
+    document.querySelectorAll('.goal,.card,.fact,.profi,.final,.panel,.section,.two-col,.grid2,.final-body').forEach(function(box){
+      var br = box.getBoundingClientRect();
+      Array.prototype.forEach.call(box.children, function(child){
+        var cr = child.getBoundingClientRect();
+        if (!cr.width && !cr.height) return;
+        if (cr.top < br.top - 0.5 || cr.bottom > br.bottom + 0.5 || cr.left < br.left - 0.5 || cr.right > br.right + 0.5) {
+          issues.push('CHILD_OVERFLOW ' + box.className + ' > ' + child.className +
+            ' dy=' + Math.round(cr.top - br.top) + '/' + Math.round(cr.bottom - br.bottom));
+        }
+      });
+    });
+    var loadedFaces = [];
+    document.fonts.forEach(function(face){
+      if (face.status === 'loaded') loadedFaces.push(face.family.replace(/["']/g, '') + ' ' + face.weight);
+    });
+    if (!loadedFaces.some(function(k){ return k.indexOf('Fredoka') === 0; })) issues.push('FONT_NOT_LOADED Fredoka');
+    if (!loadedFaces.some(function(k){ return k.indexOf('Nunito') === 0; })) issues.push('FONT_NOT_LOADED Nunito');
+    var useCount = 0;
+    document.querySelectorAll('use').forEach(function(u){
+      useCount++;
+      var bb;
+      try { bb = u.getBBox(); } catch(e) { issues.push('ICON_BBOX_ERROR ' + u.getAttribute('href')); return; }
+      if (!bb || bb.width < 4 || bb.height < 4) issues.push('ICON_EMPTY ' + u.getAttribute('href'));
+    });
+    var last = document.querySelector('.final');
+    var r = last.getBoundingClientRect();
+    var blocks = [];
+    [['hero','.hero'],['meta','.meta'],['goal','.goal'],['panel1','.panel.green'],['panel2','.panel.blue'],
+     ['fact','.fact'],['p3head','.panel.purple .panel-head'],['grid2','.grid2'],['profi','.profi'],
+     ['final','.final'],['p4head','.final-head'],['wlines','.wline'],['checkbox','.checkbox']].forEach(function(b){
+      var el = document.querySelector(b[1]);
+      if (!el) { issues.push('MISSING_BLOCK ' + b[0]); return; }
+      var rr = el.getBoundingClientRect();
+      blocks.push(b[0] + ':' + Math.round(rr.top) + '-' + Math.round(rr.bottom));
+    });
+    audit.textContent = 'AUDIT ' + JSON.stringify({
+      blocks: blocks.join(' '),
+      pageH: page.scrollHeight,
+      viewport: page.clientHeight,
+      lastBottom: Math.round(r.bottom),
+      freeAtBottom: Math.round(1754 - r.bottom),
+      loadedFaces: loadedFaces.length,
+      icons: useCount,
+      issues: issues
+    });
+  });
+});
+</script>
+</body>
+</html>
