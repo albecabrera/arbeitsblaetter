@@ -66,3 +66,19 @@ python3 _tools/build_site.py    # Seiten neu erzeugen
 python3 _tools/check_links.py   # alle lokalen Links prüfen
 git add -A && git commit -m "docs: update site" && git push
 ```
+
+## Was liegt wo?
+
+- `01_Unterricht/` – Unterrichtsverlauf als Word-Datei (`.docx`): Lernziel, Kompetenzen, Verlaufsplan-Tabelle, Differenzierung, Hausaufgabe
+- `02_Arbeitsblaetter/` – Arbeitsblatt als `.png` (300 dpi) und `.pdf` (A4, eine Seite)
+- `04_Medien/` – interaktive Übungen (`.html`, offline lauffähig)
+- `_src/` – HTML-Quellen der Arbeitsblätter inkl. Schriften
+
+## Werkzeuge
+
+```bash
+python3 _tools/make_docx.py     # Unterrichtsverlauf-DOCX neu erzeugen
+python3 _tools/make_pdf.py      # PNG -> druckfertiges A4-PDF
+python3 _tools/build_site.py    # Seiten für GitHub Pages erzeugen
+python3 _tools/check_links.py   # alle lokalen Links prüfen
+```
