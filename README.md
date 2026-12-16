@@ -49,3 +49,20 @@ Fredoka und Nunito (SIL Open Font License), lokal in `_src/assets/fonts/`.
 ## Online
 
 Landingpage und interaktive Materialien: https://albecabrera.github.io/arbeitsblaetter/
+
+## Website (GitHub Pages)
+
+Der Ordner wird als statische Website veröffentlicht:
+<https://albecabrera.github.io/arbeitsblaetter/>
+
+- `index.html` – Startseite, nach Fach gruppiert (von `_tools/build_site.py` erzeugt)
+- `<Fach>/index.html` – Fachseite
+- `<...>/<material>.html` – Materialseite mit Vorschau, Download und Quellenlink
+
+Nach jedem neuen Arbeitsblatt:
+
+```bash
+python3 _tools/build_site.py    # Seiten neu erzeugen
+python3 _tools/check_links.py   # alle lokalen Links prüfen
+git add -A && git commit -m "docs: update site" && git push
+```
