@@ -201,35 +201,87 @@ def lesson_card(m: dict, page: Path) -> str:
 </article>"""
 
 
+def stufe_page_rel(m: dict) -> str:
+    return f'{m["fach"]}/{m["stufe"]}/index.html'
+
+
+def subhead(seite: Path, fach: str, stufe: str, count: int, link_label: str) -> str:
+    url = rel_href(seite, f'{fach}/{stufe}/index.html')
+    n = "Stunde" if count == 1 else "Stunden"
+    return (f'<h3 class="subhead">{stufe} <span class="count">{count} {n}</span>'
+            f'<a class="btn ghost" href="{url}">{link_label} &rarr;</a></h3>')
+
+
+def by_fach_stufe(items: list[dict]):
+    out: dict[str, dict[str, list[dict]]] = {}
+    for m in items:
+        out.setdefault(m["fach"], {}).setdefault(m["stufe"], []).append(m)
+    return out
+
+
+def stufe_blocks(seite: Path, items: list[dict], link_label: str) -> str:
+    blocks = []
+    for fach, stufen in by_fach_stufe(items).items():
+        for stufe, lessons in sorted(stufen.items()):
+            cards = "\n".join(lesson_card(m, seite) for m in lessons)
+            blocks.append(f'<section class="stufe-block">'
+                          f'{subhead(seite, fach, stufe, len(lessons), link_label)}'
+                          f'<div class="grid">{cards}</div></section>')
+    return "\n".join(blocks)
+
+
 def build_root() -> None:
     page = ROOT / "index.html"
     blocks = []
     for fach in sorted({m["fach"] for m in LESSONS}):
         items = [m for m in LESSONS if m["fach"] == fach]
-        cards = "\n".join(lesson_card(m, page) for m in items)
+        stufen = sorted({m["stufe"] for m in items})
         blocks.append(
             f'<h2 class="section">{fach} <span class="count">{len(items)} Stunden</span>'
+            f'<span class="count">{", ".join(stufen)}</span>'
             f'<a class="btn ghost" style="font-size:13px;padding:6px 14px;margin-left:auto" '
-            f'href="{rel_href(page, fach + "/index.html")}">Fachseite</a></h2>\n'
-            f'<div class="grid">{cards}</div>')
-    body = "\n".join(blocks)
+            f'href="{rel_href(page, fach + "/index.html")}">Fachseite</a></h2>')
+        for stufe in stufen:
+            lessons = [m for m in items if m["stufe"] == stufe]
+            cards = "\n".join(lesson_card(m, page) for m in lessons)
+            blocks.append(f'<section class="stufe-block">'
+                          f'{subhead(page, fach, stufe, len(lessons), "Klassenseite")}'
+                          f'<div class="grid">{cards}</div></section>')
     write_page(page, title="Unterrichtsvorbereitung – Materialien",
                chip="Unterrichtsvorbereitung", h1="Materialien f&uuml;r den Unterricht",
                subtitle=("Alles f&uuml;r die Stundenvorbereitung an einem Ort: "
                          "Unterrichtsverlauf (Word), Arbeitsblatt (PNG/PDF) und interaktive &Uuml;bungen."),
-               body=body, crumbs=[("Start", None)])
+               body="\n".join(blocks), crumbs=[("Start", None)])
 
 
 def build_subjects() -> None:
     for fach in sorted({m["fach"] for m in LESSONS}):
         page = ROOT / fach / "index.html"
         items = [m for m in LESSONS if m["fach"] == fach]
-        cards = "\n".join(lesson_card(m, page) for m in items)
-        body = f'<h2 class="section">{len(items)} Stunden</h2>\n<div class="grid">{cards}</div>'
+        body = stufe_blocks(page, items, "Klassenseite")
         write_page(page, title=f"{fach} – Unterrichtsvorbereitung", chip=fach,
-                   h1=fach, subtitle="Stunden mit Verlauf, Arbeitsblatt und interaktiven Übungen.",
-                   body=body,
-                   crumbs=[("Start", "index.html"), (fach, None)])
+                   h1=fach,
+                   subtitle="Stunden nach Klasse geordnet – mit Verlauf, Arbeitsblatt und interaktiven Übungen.",
+                   body=body, crumbs=[("Start", "index.html"), (fach, None)])
+
+
+def build_stufen() -> None:
+    for fach in sorted({m["fach"] for m in LESSONS}):
+        for stufe in sorted({m["stufe"] for m in LESSONS if m["fach"] == fach}):
+            page = ROOT / fach / stufe / "index.html"
+            items = [m for m in LESSONS if m["fach"] == fach and m["stufe"] == stufe]
+            cards = "\n".join(lesson_card(m, page) for m in items)
+            n = "Stunde" if len(items) == 1 else "Stunden"
+            body = (f'<h2 class="section">{len(items)} {n} in {fach} {stufe}</h2>'
+                    f'<div class="grid">{cards}</div>'
+                    f'<p class="back"><a href="{rel_href(page, fach + "/index.html")}">'
+                    f'&larr; Zur&uuml;ck zu {fach}</a> &middot; '
+                    f'<a href="{rel_href(page, "index.html")}">&Uuml;bersicht aller F&auml;cher</a></p>')
+            write_page(page, title=f"{fach} {stufe} – Unterrichtsvorbereitung",
+                       chip=f"{fach} &middot; {stufe}", h1=f"{fach} {stufe}",
+                       subtitle=", ".join(sorted({m["thema"] for m in items})) + " – Materialien und Verlauf.",
+                       body=body,
+                       crumbs=[("Start", "index.html"), (fach, f"{fach}/index.html"), (stufe, None)])
 
 
 def mat_row(row: dict, page: Path) -> str:
@@ -273,13 +325,14 @@ def build_lessons() -> None:
                 f'</div>')
         body.append(
             f'<p class="back"><a href="{rel_href(page, m["fach"] + "/index.html")}">'
-            f'&larr; Zur&uuml;ck zu {m["fach"]}</a> &middot; '
-            f'<a href="{rel_href(page, "index.html")}">&Uuml;bersicht aller Stunden</a></p>')
+            f'&larr; {m["fach"]}</a> &middot; '
+            f'<a href="{rel_href(page, stufe_page_rel(m))}">{m["fach"]} {m["stufe"]}</a> &middot; '
+            f'<a href="{rel_href(page, "index.html")}">&Uuml;bersicht aller F&auml;cher</a></p>')
         write_page(page, title=f"{m['titel']} – {m['fach']} {m['stufe']}",
                    chip=f"{m['fach']} &middot; {m['stufe']}", h1=m["titel"],
                    subtitle=m["beschreibung"], body="\n".join(body),
                    crumbs=[("Start", "index.html"), (m["fach"], f"{m['fach']}/index.html"),
-                           (m["stufe"], None), (m["thema"], None)],
+                           (m["stufe"], stufe_page_rel(m)), (m["thema"], None)],
                    head_chips=chips)
 
 
@@ -304,6 +357,7 @@ def main() -> None:
             print("  -", x)
     build_root()
     build_subjects()
+    build_stufen()
     build_lessons()
     print("built pages:")
     for p in sorted(ROOT.rglob("*.html")):
