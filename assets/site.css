@@ -28,12 +28,12 @@ body{font-family:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,-appl
 h2.section{margin:30px 0 12px;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
 h2.section .count{font-size:14px;font-weight:800;color:#6C8AA6;background:#E9F2FA;border-radius:999px;padding:2px 11px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
-.card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px 20px;
-  box-shadow:0 4px 0 rgba(19,48,78,.05);display:flex;flex-direction:column;gap:11px}
-.card h3{margin:0;font-size:22px;font-weight:800;line-height:1.16}
-.kicker{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#6C8AA6;font-weight:800}
-.card p{margin:0;font-size:15.5px;font-weight:700;color:#4B7196;line-height:1.42}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:13px 15px;
+  box-shadow:0 4px 0 rgba(19,48,78,.05);display:flex;flex-direction:column;gap:9px}
+.card h3{margin:0;font-size:18.5px;font-weight:800;line-height:1.18}
+.kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6C8AA6;font-weight:800}
+.card p{margin:0;font-size:13.5px;font-weight:700;color:#4B7196;line-height:1.38}
 
 /* ---- Download rows ---- */
 .mats{display:flex;flex-direction:column;gap:9px}
@@ -54,8 +54,8 @@ h2.section .count{font-size:14px;font-weight:800;color:#6C8AA6;background:#E9F2F
 .t-pdf{background:var(--purple)}.t-html{background:var(--teal)}
 .t-interaktiv{background:var(--orange)}
 
-a.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
-  padding:11px 20px;border-radius:999px;color:#fff;background:var(--blue);box-shadow:0 3px 0 #2E7CB8;
+a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:14px;
+  padding:9px 17px;border-radius:999px;color:#fff;background:var(--blue);box-shadow:0 3px 0 #2E7CB8;
   transition:transform .06s ease}
 a.btn:active{transform:translateY(1px)}
 a.btn svg{width:18px;height:18px}
@@ -67,10 +67,10 @@ a.btn.ghost:hover{border-color:var(--blue);color:#1B6FA8}
 .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:8px}
 
 .quick{display:flex;flex-wrap:wrap;gap:7px}
-.quick a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13.5px;font-weight:800;
-  color:var(--navy);background:#F2F8FE;border:2px solid var(--line);border-radius:999px;padding:6px 12px}
+.quick a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;font-weight:800;
+  color:var(--navy);background:#F2F8FE;border:2px solid var(--line);border-radius:999px;padding:5px 10px}
 .quick a:hover{border-color:var(--blue);background:#fff}
-.quick a svg{width:15px;height:15px}
+.quick a svg{width:13px;height:13px}
 .quick a i{display:inline-block;width:9px;height:9px;border-radius:50%}
 
 /* ---- Lesson page ---- */
@@ -102,5 +102,5 @@ a.btn.ghost:hover{border-color:var(--blue);color:#1B6FA8}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:#E9F2FA;padding:1px 6px;border-radius:6px}
 
 .thumb-link{display:block;border-radius:16px;overflow:hidden;line-height:0}
-.thumb{display:block;width:100%;height:auto;border-radius:16px;border:2px solid var(--line);background:#fff}
+.thumb{display:block;width:100%;height:178px;object-fit:cover;object-position:top center;border-radius:14px;border:2px solid var(--line);background:#fff}
 .matmain{display:flex;align-items:center;gap:13px;flex:1;min-width:0;text-decoration:none;color:inherit}
